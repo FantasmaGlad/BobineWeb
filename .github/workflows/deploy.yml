@@ -7,6 +7,8 @@ on:
       - "**/*.md"
       - "docs/**"
       - "LICENSE"
+  schedule:
+    - cron: "17 4 * * *"
   workflow_dispatch:
 
 permissions:
@@ -38,7 +40,9 @@ jobs:
           BEFORE: ${{ github.event.before }}
         run: |
           set -eu
-          if [ "${GITHUB_EVENT_NAME}" = "workflow_dispatch" ] || [ -z "${BEFORE:-}" ] \
+          if [ "${GITHUB_EVENT_NAME}" = "schedule" ]; then
+            echo "security=false" >> "$GITHUB_OUTPUT"
+          elif [ "${GITHUB_EVENT_NAME}" = "workflow_dispatch" ] || [ -z "${BEFORE:-}" ] \
              || [ "$BEFORE" = "0000000000000000000000000000000000000000" ] \
              || ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
             echo "security=true" >> "$GITHUB_OUTPUT"

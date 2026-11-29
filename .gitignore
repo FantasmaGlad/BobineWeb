@@ -74,3 +74,5 @@ Thumbs.db
 
 /public/install.ps1
 /public/install-ps1-source.json
+/public/api/downloads.json
+/public/version.txt

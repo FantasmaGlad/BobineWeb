@@ -12,7 +12,7 @@ export const PRIVACY_COPY: Record<Locale, LegalCopy> = {
       },
       {
         heading: "2. Cookies, stockage local et mesure d'audience",
-        body: "bobine.fit ne dépose aucun cookie, n'utilise aucun stockage local (localStorage ou sessionStorage) et n'embarque aucun script de mesure d'audience, de publicité ou de suivi tiers. Le thème suit uniquement la préférence système du navigateur (prefers-color-scheme).",
+        body: "bobine.fit ne dépose aucun cookie, n'utilise aucun stockage local (localStorage ou sessionStorage) et n'embarque aucun script de mesure d'audience, de publicité ou de suivi tiers. Le thème suit uniquement la préférence système du navigateur (prefers-color-scheme). Le compteur public de téléchargements repose uniquement sur des compteurs agrégés de GitHub et Cloudflare, sans télémétrie ni identifiant.",
       },
       {
         heading: "3. Prestataires techniques et transferts hors UE",
@@ -34,7 +34,7 @@ export const PRIVACY_COPY: Record<Locale, LegalCopy> = {
       },
       {
         heading: "2. Cookies, local storage and analytics",
-        body: "bobine.fit sets no cookies, writes nothing to browser localStorage or sessionStorage, and loads no analytics, advertising or third-party tracking script. Color mode follows the browser system setting (prefers-color-scheme) only.",
+        body: "bobine.fit sets no cookies, writes nothing to browser localStorage or sessionStorage, and loads no analytics, advertising or third-party tracking script. Color mode follows the browser system setting (prefers-color-scheme) only. The public download counter uses aggregated GitHub and Cloudflare request counts only, with no telemetry or identifiers.",
       },
       {
         heading: "3. Infrastructure providers and transfers",

@@ -29,11 +29,20 @@ attempt() {
 
 check_pages() {
   local p code
-  for p in /fr /en /fr/commandes /fr/api /fr/mentions-legales /fr/confidentialite /robots.txt /sitemap.xml /llms.txt /manifest.webmanifest; do
+  for p in /fr /en /fr/commandes /fr/api /fr/mentions-legales /fr/confidentialite /robots.txt /sitemap.xml /llms.txt /manifest.webmanifest /version.txt /api/downloads.json; do
     code=$(get "$p" -sS -o /dev/null -w '%{http_code}' --max-time 30) || return 1
     echo "$p -> $code"
     [ "$code" = "200" ] || return 1
   done
+}
+
+check_downloads_api() {
+  local tmp result=0
+  tmp=$(mktemp)
+  get /api/downloads.json -fsS --max-time 30 -o "$tmp" &&
+    node -e 'import { readFileSync } from "node:fs"; import { countsErrors } from "./src/features/home/countsSchema.mjs"; const e = countsErrors(JSON.parse(readFileSync(process.argv[1], "utf8"))); if (e.length) { console.error(e.join("; ")); process.exit(1); }' "$tmp" || result=1
+  rm -f "$tmp"
+  return "$result"
 }
 
 check_headers() {
@@ -72,6 +81,7 @@ check_www() {
 }
 
 attempt check_pages
+attempt check_downloads_api
 attempt check_headers
 attempt check_security_txt
 attempt check_install_script

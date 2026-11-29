@@ -26,8 +26,8 @@ export function ReleaseMetrics({ locale }: { locale: Locale }) {
           href="/api/downloads.json"
           title={
             isEn
-              ? "Net downloads from 6.0.0 stable (GitHub Releases and signed APT, DNF, pacman repositories), counted daily"
-              : "Téléchargements nets depuis la 6.0.0 stable (releases GitHub et dépôts signés APT, DNF, pacman), comptés chaque jour"
+              ? "Total Bobine downloads (GitHub Releases, removed releases included, and signed APT, DNF, pacman repositories), counted daily"
+              : "Téléchargements totaux de Bobine (releases GitHub, releases retirées comprises, et dépôts signés APT, DNF, pacman), comptés chaque jour"
           }
         />
       ) : null}

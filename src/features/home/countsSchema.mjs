@@ -72,3 +72,8 @@ export function createInitialCounts() {
 export function parseCounts(value) {
   return countsErrors(value).length === 0 ? value : null;
 }
+
+export function displayedDownloads(counts) {
+  const githubAll = typeof counts.github.all_files === "number" ? counts.github.all_files : 0;
+  return Math.max(counts.total, counts.raw, githubAll);
+}

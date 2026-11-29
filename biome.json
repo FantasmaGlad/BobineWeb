@@ -1,0 +1,16 @@
+{
+  "formatter": { "indentStyle": "space", "lineWidth": 100 },
+  "files": {
+    "includes": [
+      "src/**",
+      "scripts/build/**",
+      "scripts/ci/check-contrast.mjs",
+      "scripts/ci/check-assets.mjs",
+      "scripts/ci/check-app-parity.mjs",
+      "vite.config.ts",
+      "!src/content",
+      "!src/features/home/release.generated.json"
+    ]
+  },
+  "linter": { "enabled": true, "rules": { "preset": "none" } }
+}

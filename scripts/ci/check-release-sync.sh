@@ -4,7 +4,7 @@ cd "$(git rev-parse --show-toplevel)"
 
 REPO="FantasmaGlad/Bobine"
 fail=0
-repos_live="$(sed -n 's/^export const PACKAGE_REPOS_LIVE = \(true\|false\);$/\1/p' src/lib/linuxPackages.ts)"
+repos_live="$(sed -n 's/^export const PACKAGE_REPOS_LIVE = \(true\|false\);$/\1/p' src/features/home/release.ts)"
 err() { echo "::error::$*"; fail=1; }
 
 api() {
@@ -34,11 +34,8 @@ check_channel() {
       for name in "${packages[@]}"; do
         grep -qxF "$name" <<<"$names" || err "$label ($tag) : paquet $name absent alors que PACKAGE_REPOS_LIVE est vrai"
       done ;;
-    false)
-      present=0
-      for name in "${packages[@]}"; do grep -qxF "$name" <<<"$names" && present=$((present + 1)); done
-      [ "$present" -eq 0 ] || echo "::notice::$label ($tag) : $present paquet(s) Fedora ou Arch déjà publié(s), PACKAGE_REPOS_LIVE encore faux" ;;
-    *) err "PACKAGE_REPOS_LIVE introuvable ou illisible dans src/lib/linuxPackages.ts" ;;
+    false) ;;
+    *) err "PACKAGE_REPOS_LIVE introuvable dans src/features/home/release.ts" ;;
   esac
   for name in \
     "Bobine-Setup-${suffix}.exe" "Bobine-Setup-${suffix}-arm64.exe" \
@@ -61,9 +58,9 @@ else
     '{stableTag: $stableTag, taggedVersion: $taggedVersion, developmentVersion: $developmentVersion}' \
     | node scripts/ci/release-version-policy.mjs || fail=1
   echo "Stable publiée : $stable_tag ; VERSION au tag : $tagged_version ; développement : $source_version"
-  fallback="$(sed -n 's/^  version: "\(V[0-9.]*\)",$/\1/p' src/lib/releaseFallbacks.ts | head -n1)"
+  fallback="$(sed -n 's/^  tag: "\(V[0-9.]*\)",$/\1/p' src/features/home/release.ts | head -n1)"
   if [ "$fallback" != "$stable_tag" ]; then
-    echo "::warning::liens de repli du site (src/lib/releaseFallbacks.ts) sur $fallback alors que la Stable publiée est $stable_tag"
+    echo "::warning::liens de repli du site (src/features/home/release.ts) sur $fallback alors que la Stable publiée est $stable_tag"
   fi
 fi
 check_channel "Bêta" beta beta

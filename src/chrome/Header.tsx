@@ -1,7 +1,8 @@
-import { REPOSITORY_URL } from "../features/home/release";
+import { MIRROR_URL, REPOSITORY_URL } from "../features/home/release";
 import { NavLink } from "../routing/NavLink";
 import { type Locale, otherLocale, type PageId, routePath } from "../routing/routes";
 import { GitHubMark } from "./GitHubMark";
+import { GitLabMark } from "./GitLabMark";
 import "./header.css";
 
 interface HeaderProps {
@@ -39,6 +40,9 @@ export function Header({ locale, page, onNavigate }: HeaderProps) {
           </NavLink>
           <a className="site-header__icon" href={REPOSITORY_URL} aria-label="GitHub">
             <GitHubMark />
+          </a>
+          <a className="site-header__icon" href={MIRROR_URL} aria-label="GitLab">
+            <GitLabMark />
           </a>
         </nav>
       </div>

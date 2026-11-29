@@ -14,3 +14,4 @@ export const SCHEMA_VERSION: 1;
 export function countsErrors(counts: unknown): string[];
 export function createInitialCounts(): DownloadCounts;
 export function parseCounts(value: unknown): DownloadCounts | null;
+export function displayedDownloads(counts: DownloadCounts): number;

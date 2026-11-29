@@ -1,7 +1,11 @@
 #!/usr/bin/env node
 import { mkdir, rm, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
-import { countsErrors, createInitialCounts } from "../../src/features/home/countsSchema.mjs";
+import {
+  countsErrors,
+  createInitialCounts,
+  displayedDownloads,
+} from "../../src/features/home/countsSchema.mjs";
 
 const REPO = "FantasmaGlad/Bobine";
 const COUNTS_URL =
@@ -85,7 +89,7 @@ async function main() {
   await writeFile(VERSION_PATH, `${release.version}\n`);
   const payload = {
     ...release,
-    downloads: counts ? counts.total : null,
+    downloads: counts ? displayedDownloads(counts) : null,
     countedUntil: counts ? counts.counted_until : null,
   };
   await writeFile(OUTPUT, `${JSON.stringify(payload, null, 2)}\n`);

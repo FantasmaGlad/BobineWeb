@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { parseCounts } from "./countsSchema.mjs";
+import { displayedDownloads, parseCounts } from "./countsSchema.mjs";
 
 const COUNTS_ENDPOINT = "/api/downloads.json";
 const FETCH_TIMEOUT_MS = 10_000;
@@ -19,7 +19,7 @@ export function useDownloadCounts(initial: number | null): number | null {
         });
         if (!res.ok) return;
         const parsed = parseCounts(await res.json());
-        if (parsed !== null) setDownloads(parsed.total);
+        if (parsed !== null) setDownloads(displayedDownloads(parsed));
       } catch {
         return;
       } finally {

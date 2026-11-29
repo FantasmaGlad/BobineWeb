@@ -1,4 +1,4 @@
-import { PACKAGES_URL, RELEASES_BASE, type ReleaseInfo } from "./release";
+import { PACKAGES_URL, type ReleaseInfo, SITE_DOWNLOAD_BASE } from "./release";
 
 export interface PlatformLink {
   label: string;
@@ -92,7 +92,7 @@ const SPECS: readonly PlatformSpec[] = [
 ];
 
 export function platformRows(release: ReleaseInfo): readonly PlatformRow[] {
-  const base = `${RELEASES_BASE}/${release.tag}`;
+  const base = `${SITE_DOWNLOAD_BASE}/${release.tag}`;
   return SPECS.map((spec) => ({
     id: spec.id,
     label: spec.label,

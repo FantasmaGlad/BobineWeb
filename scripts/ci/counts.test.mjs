@@ -3,6 +3,7 @@ import { describe, it } from "node:test";
 import {
   countsErrors,
   createInitialCounts,
+  displayedDownloads,
   parseCounts,
 } from "../../src/features/home/countsSchema.mjs";
 
@@ -46,4 +47,18 @@ describe("countsSchema", () => {
       assert.equal(parseCounts(data) !== null, expected);
     });
   }
+
+  it("picks the highest valid download count", () => {
+    assert.equal(displayedDownloads(makeCounts()), 145);
+    assert.equal(
+      displayedDownloads(
+        makeCounts({ total: 200, raw: 145, github: { total: 100, all_files: 120 } }),
+      ),
+      200,
+    );
+    assert.equal(
+      displayedDownloads(makeCounts({ total: 10, raw: 20, github: { total: 10, all_files: 979 } })),
+      979,
+    );
+  });
 });

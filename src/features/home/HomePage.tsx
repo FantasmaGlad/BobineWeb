@@ -1,6 +1,7 @@
 import type { Locale } from "../../routing/routes";
 import { DownloadTable } from "./DownloadTable";
-import { RELEASE, REPOSITORY_URL } from "./release";
+import { ReleaseMetrics } from "./ReleaseMetrics";
+import { REPOSITORY_URL } from "./release";
 import { TerminalInstall } from "./TerminalInstall";
 import "./home.css";
 
@@ -14,7 +15,8 @@ export function HomePage({ locale }: { locale: Locale }) {
           ? "Offline-first video playout, member kiosk, coach console and club radio for gyms and studios. Free software under AGPL-3.0, no account, no telemetry."
           : "Régie vidéo hors ligne, borne adhérents, pupitre coach et radio pour salles de sport et studios. Logiciel libre sous AGPL-3.0, sans compte ni télémétrie."}
       </p>
-      <h2>{isEn ? `Download (${RELEASE.version})` : `Téléchargement (${RELEASE.version})`}</h2>
+      <ReleaseMetrics locale={locale} />
+      <h2>{isEn ? "Download" : "Téléchargement"}</h2>
       <p className="muted">
         {isEn
           ? "Stable release below. All channels: "

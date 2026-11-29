@@ -50,19 +50,14 @@ export async function fetchRepoCounts(): Promise<{ stars: number; forks: number 
   }
 }
 
-export function isAssistantRelease(release: GitHubReleaseJson): boolean {
-  return release.tag_name.toLowerCase().startsWith("assistant-");
-}
-
 export function pickChannelReleases(releases: GitHubReleaseJson[]): {
   stable?: GitHubReleaseJson;
   beta?: GitHubReleaseJson;
   canary?: GitHubReleaseJson;
 } {
-  const bobine = releases.filter((release) => !isAssistantRelease(release));
   return {
-    stable: bobine.find((release) => !release.prerelease),
-    beta: bobine.find((release) => release.tag_name === "beta"),
-    canary: bobine.find((release) => release.tag_name === "canary"),
+    stable: releases.find((release) => !release.prerelease),
+    beta: releases.find((release) => release.tag_name === "beta"),
+    canary: releases.find((release) => release.tag_name === "canary"),
   };
 }

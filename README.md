@@ -5,31 +5,38 @@
 <h1 align="center">BobineWeb</h1>
 
 <p align="center">
-  <b>Source of bobine.fit, the website of <a href="https://github.com/FantasmaGlad/Bobine">Bobine</a>.</b>
+  Source of bobine.fit, the website of <a href="https://github.com/FantasmaGlad/Bobine">Bobine</a>.
 </p>
 
 <p align="center">
-  <a href="https://bobine.fit"><b>bobine.fit</b></a> &nbsp;·&nbsp;
-  <a href="https://github.com/FantasmaGlad/Bobine#download"><b>Downloads</b></a> &nbsp;·&nbsp;
-  <a href="docs/fr/README.md"><b>Français</b></a>
+  <a href="https://bobine.fit">bobine.fit</a>,
+  <a href="https://github.com/FantasmaGlad/Bobine#download">Downloads</a>,
+  <a href="https://bobine.fit/en/commands">Commands</a>,
+  <a href="docs/fr/README.md">Français</a>
 </p>
 
 <p align="center">
   <a href="https://github.com/FantasmaGlad/BobineWeb/actions/workflows/ci.yml"><img src="https://github.com/FantasmaGlad/BobineWeb/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
 </p>
 
----
-
 ## Sites
 
 | Site | Address |
 | :--- | :--- |
-| Website | <https://bobine.fit> |
-| <img src="https://raw.githubusercontent.com/FantasmaGlad/Bobine/main/Assets/Icons/os/linux.svg" width="20" height="20" valign="middle" alt="Linux"> Linux package portal | <https://packages.bobine.fit> |
-| Security policy | <https://security.bobine.fit> |
+| Website | [bobine.fit](https://bobine.fit) |
+| Linux package portal | [packages.bobine.fit](https://packages.bobine.fit) |
+| Security disclosure | [security.bobine.fit](https://security.bobine.fit) |
 
----
+## License
 
-License: view-only, all rights reserved ([LICENSE](LICENSE), [NOTICE.md](docs/NOTICE.md)) · Security: [SECURITY.md](docs/SECURITY.md) · Contributing: [CONTRIBUTING.md](docs/CONTRIBUTING.md)
+View-only, all rights reserved: [LICENSE](LICENSE), [NOTICE.md](docs/NOTICE.md).
 
-<sub>Related repositories: [Bobine](https://github.com/FantasmaGlad/Bobine) (application) · [bobine-packages](https://github.com/FantasmaGlad/bobine-packages) (Linux package repositories) · [homebrew-bobine](https://github.com/FantasmaGlad/homebrew-bobine) (Homebrew tap) · Security policy: [security.bobine.fit](https://security.bobine.fit), [`/.well-known/security.txt`](https://bobine.fit/.well-known/security.txt)</sub>
+Report a vulnerability as described in [SECURITY.md](docs/SECURITY.md). Contributions: [CONTRIBUTING.md](docs/CONTRIBUTING.md).
+
+## Related repositories
+
+| Repository | Content |
+| :--- | :--- |
+| <img src="https://raw.githubusercontent.com/FantasmaGlad/Bobine/main/Assets/Images/logo_bobine_icon.png" width="20" height="20" valign="middle" alt="Bobine">&nbsp;**[Bobine](https://github.com/FantasmaGlad/Bobine)** | application |
+| <img src="https://raw.githubusercontent.com/FantasmaGlad/Bobine/main/Assets/Images/logo_bobine_icon.png" width="20" height="20" valign="middle" alt="bobine-packages">&nbsp;**[bobine-packages](https://github.com/FantasmaGlad/bobine-packages)** | package repositories, [packages.bobine.fit](https://packages.bobine.fit) |
+| <img src="https://raw.githubusercontent.com/FantasmaGlad/Bobine/main/Assets/Images/logo_bobine_icon.png" width="20" height="20" valign="middle" alt="homebrew-bobine">&nbsp;**[homebrew-bobine](https://github.com/FantasmaGlad/homebrew-bobine)** | macOS Homebrew tap |

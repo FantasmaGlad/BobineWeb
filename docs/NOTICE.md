@@ -1,19 +1,19 @@
-# Éléments tiers
+# Third-party notices
 
-Le code et les contenus de ce dépôt sont couverts par [`LICENSE`](../LICENSE), sauf les éléments listés ici, qui restent soumis à leurs propres licences et à leurs propres titulaires.
+Content in this repository is covered by [LICENSE](../LICENSE), except for the third-party items below.
 
-## Bibliothèques
+## Libraries
 
-Les dépendances de [`package.json`](../package.json) sont installées depuis le registre npm et conservent leur licence (Next.js, React et leurs dépendances). Leur code n'est pas redistribué dans ce dépôt ; la liste exacte et les versions sont dans [`package-lock.json`](../package-lock.json).
+Packages listed in [package.json](../package.json) and pinned in [package-lock.json](../package-lock.json) (Next.js, React and dependencies) are installed from npm under their own licenses and are not redistributed here.
 
-## Marques et logos
+## Trademarks and icons
 
-Les noms, logos et marques cités appartiennent à leurs titulaires respectifs et ne sont utilisés que pour les identifier : Vercel, Cloudflare, GitHub, Debian, Ubuntu, Fedora, Arch Linux, Microsoft, Apple et Google. Leur présence n'implique aucune affiliation, sauf mention contraire sur le site.
+Names and logos belong to their respective owners and are used for identification only: Vercel, Cloudflare, GitHub, Debian, Ubuntu, Fedora, Arch Linux, Linux, Microsoft, Windows, Apple, macOS, Google, Android and Android TV.
 
-Les icônes de marque de `public/images/icons/` sont listées dans `src/lib/assets.json`, source unique lue par `scripts/ci/check-assets.mjs`. Les dessins vectoriels proviennent du dépôt [simple-icons](https://github.com/simple-icons/simple-icons) (licence CC0 pour le dessin vectoriel), copiés en local sans modification de tracé : Android, Apple (utilisé pour macOS), Arch Linux, Debian, Fedora, Ubuntu et GitHub. Les logos officiels multicolores proviennent des publications officielles de leurs éditeurs ou de Wikimedia Commons : Linux (Tux de [Garrett LeSage](https://github.com/garrett/Tux), d’après Larry Ewing et Simon Budig ; l’attribution à Larry Ewing et au GIMP est conservée), Windows (Microsoft) et Android TV (Google).
+Icons in `public/images/icons/` are registered in `src/lib/assets.json` and checked by `scripts/ci/check-assets.mjs`:
+- Vector marks from [simple-icons](https://github.com/simple-icons/simple-icons) (CC0): Android, Apple (macOS), Arch Linux, Debian, Fedora, Ubuntu, GitHub.
+- Official multicolor marks: Linux (Tux by [Garrett LeSage](https://github.com/garrett/Tux), after Larry Ewing and Simon Budig, GIMP attribution kept), Windows (Microsoft), Android TV (Google).
 
-Les logos multicolores sont affichés en couleur, directement sur la surface du thème, sans fond ni support ; ceux dont une couleur disparaîtrait sur un thème reçoivent un fin liseré (`halo` dans `assets.json`). Les logos monochromes (Apple, GitHub) sont des masques qui suivent le thème.
+## Bobine identity
 
-## Identité Bobine
-
-Le nom Bobine, les logos Bobine et les illustrations Baamix sont la propriété de Bobine ; voir [`LICENSE`](../LICENSE).
+The Bobine name, logos and Baamix illustrations belong to Bobine ([LICENSE](../LICENSE)).

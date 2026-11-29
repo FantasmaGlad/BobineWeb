@@ -6,6 +6,8 @@
 /out/
 /build
 /dist
+/dist-ssr
+/src/features/home/release.generated.json
 *.tsbuildinfo
 next-env.d.ts.tsbuildinfo
 .turbo/

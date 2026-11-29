@@ -1,0 +1,22 @@
+import generated from "./release.generated.json";
+
+export const PACKAGE_REPOS_LIVE = true;
+export const REPOSITORY_URL = "https://github.com/FantasmaGlad/Bobine";
+export const RELEASES_BASE = `${REPOSITORY_URL}/releases/download`;
+export const PACKAGES_URL = "https://packages.bobine.fit";
+export const SECURITY_URL = "https://security.bobine.fit";
+export const SIGNING_KEY_FINGERPRINT = "B77D 96D7 2F84 F36A CAA3 F872 9CBF 497D 829E E15A";
+
+export interface ReleaseInfo {
+  tag: string;
+  version: string;
+  publishedAt: string;
+}
+
+export const FALLBACK_RELEASE: ReleaseInfo = {
+  tag: "V5.2.2",
+  version: "5.2.2",
+  publishedAt: "2026-11-13T20:47:21Z",
+};
+
+export const RELEASE: ReleaseInfo = generated;

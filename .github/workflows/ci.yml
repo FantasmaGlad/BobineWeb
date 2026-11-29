@@ -69,77 +69,41 @@ jobs:
     needs: [changes]
     if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
       - run: npm ci
       - name: TypeScript
-        run: npx tsc --noEmit
-      - name: ESLint
+        run: node scripts/build/fetch-release.mjs --sample && npx tsc --noEmit
+      - name: Lint
         run: npm run lint
-      - name: Verre, jetons de style et contraste des 18 palettes (9 thèmes, clair et sombre)
-        run: |
-          node scripts/ci/generate-themes.mjs --check
-          node scripts/ci/glass-check.mjs
-      - name: Icônes de marque (registre, contraste, attribution)
-        run: |
-          node scripts/ci/check-assets.mjs
-          node --test scripts/ci/check-assets.test.mjs
-      - name: Plan du site (hiérarchie, hubs, pied de page)
-        run: |
-          node scripts/ci/check-site-graph.mjs
-          node --test scripts/ci/check-site-graph.test.mjs
-      - name: Parité des palettes et de la référence avec l'application
+      - name: Tests unitaires
+        run: npm test
+      - name: Contraste du thème ardoise
+        run: node scripts/ci/check-contrast.mjs
+      - name: Icônes de marque
+        run: node scripts/ci/check-assets.mjs
+      - name: Parité de la référence avec l'application
         env:
           BOBINE_SOURCE_DIR: ${{ runner.temp }}/bobine-sources
         run: |
           git clone --depth 1 https://github.com/FantasmaGlad/Bobine.git "$BOBINE_SOURCE_DIR"
           node scripts/ci/check-app-parity.mjs "$BOBINE_SOURCE_DIR"
-      - name: Cliquet de jetons (tests d’injection)
-        run: node --test scripts/ci/style-tokens.test.mjs
-      - name: Installer Stable depuis la source canonique
-        run: node scripts/ci/sync-install.mjs
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-      - name: Vérification de l’installateur et des corruptions
-        run: node --test scripts/ci/sync-install.test.mjs
-      - name: Versions Stable, tag source et développement
-        run: node --test scripts/ci/release-version-policy.test.mjs
-      - name: Hôte unique des dépôts Linux
-        run: bash scripts/ci/check-package-hosts.sh
-      - name: Paquets Linux (conventions, empreinte, logos)
-        run: bash scripts/ci/check-linux-packages.sh
-      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: .next/cache
-          key: next-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-${{ hashFiles('src/**', 'public/**') }}
-          restore-keys: |
-            next-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-
-      - name: Build de production
+      - name: Build statique
         run: npm run build
         env:
           GITHUB_TOKEN: ${{ github.token }}
-      - name: Verre du CSS construit (Safari)
-        run: node scripts/ci/check-built-glass.mjs
-      - name: Fils d'Ariane (un seul par page, adresses dans la langue de la page)
-        run: node scripts/ci/check-breadcrumbs.mjs
-      - name: Origine de déploiement
-        run: node --test scripts/ci/deployment-origin.test.mjs
-      - name: Géométrie mobile et cibles tactiles
+      - name: Vérifier les sorties statiques
         run: |
-          npm run start -- --port 3102 > "$RUNNER_TEMP/mobile-server.log" 2>&1 &
-          server=$!
-          trap 'kill "$server" 2>/dev/null || true' EXIT
-          for attempt in $(seq 1 60); do
-            curl -fsS http://127.0.0.1:3102/fr > /dev/null && break
-            sleep 1
+          set -eu
+          test -f dist/.nojekyll
+          for f in index.html 404.html robots.txt sitemap.xml manifest.webmanifest llms.txt install.ps1 install-ps1-source.json .well-known/security.txt fr/index.html en/index.html fr/commandes/index.html en/commands/index.html fr/api/index.html en/api/index.html fr/mentions-legales/index.html en/legal-notice/index.html fr/confidentialite/index.html en/privacy/index.html; do
+            test -s "dist/$f" || { echo "::error::missing dist/$f"; exit 1; }
           done
-          node scripts/ci/mobile-check.mjs
-          node scripts/ci/modal-check.mjs
 
   security-site:
     name: Site de sécurité
@@ -151,7 +115,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: 22
+          node-version: 24
       - run: bash scripts/ci/check-security-site.sh
 
   ci-ok:

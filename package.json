@@ -1,45 +1,36 @@
 {
   "name": "bobineweb",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "license": "SEE LICENSE IN LICENSE",
-  "description": "Site web de Bobine — vitrine, documentation et tutoriel d'installation.",
+  "description": "Static website of Bobine (bobine.fit).",
   "homepage": "https://bobine.fit",
   "repository": {
     "type": "git",
     "url": "https://github.com/FantasmaGlad/BobineWeb.git"
   },
   "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint",
-    "test": "node --test scripts/ci/*.test.mjs",
-    "prebuild": "node scripts/ci/sync-install.mjs"
+    "dev": "node scripts/build/fetch-release.mjs --sample && vite",
+    "build": "node scripts/ci/sync-install.mjs && node scripts/build/fetch-release.mjs && vite build && vite build --ssr src/app/prerender.tsx --outDir dist-ssr && node scripts/build/prerender.mjs",
+    "preview": "vite preview",
+    "lint": "biome check",
+    "test": "node --test scripts/ci/*.test.mjs"
   },
   "dependencies": {
-    "@vercel/analytics": "^2.0.1",
-    "next": "^16.4.6",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "critters": "^0.0.25",
-    "eslint": "^9",
-    "eslint-config-next": "^16.4.6",
-    "postcss": "^8.5.32",
-    "typescript": "^5"
-  },
-  "browserslist": [
-    "Chrome >= 109",
-    "Edge >= 109",
-    "Firefox >= 115",
-    "Safari >= 15.4",
-    "iOS >= 15.4",
-    "Samsung >= 20"
-  ]
+    "@biomejs/biome": "^2.3.15",
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "typescript": "^5.8.3",
+    "vite": "^7.3.1"
+  }
 }

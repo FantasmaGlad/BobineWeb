@@ -48,17 +48,11 @@ describe("countsSchema", () => {
     });
   }
 
-  it("picks the highest valid download count", () => {
-    assert.equal(displayedDownloads(makeCounts()), 145);
-    assert.equal(
-      displayedDownloads(
-        makeCounts({ total: 200, raw: 145, github: { total: 100, all_files: 120 } }),
-      ),
-      200,
-    );
+  it("shows program downloads only", () => {
+    assert.equal(displayedDownloads(makeCounts()), 85);
     assert.equal(
       displayedDownloads(makeCounts({ total: 10, raw: 20, github: { total: 10, all_files: 979 } })),
-      979,
+      10,
     );
   });
 });

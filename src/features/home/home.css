@@ -1,5 +1,4 @@
 .table-wrap {
-  overflow-x: auto;
   margin: 1.25rem 0 2rem;
   background: var(--surface);
   border: 1px solid var(--border);
@@ -54,5 +53,34 @@ th {
 @media (prefers-color-scheme: dark) {
   .platform-icon--mono {
     filter: invert(1);
+  }
+}
+
+@media (max-width: 560px) {
+  .table-wrap thead {
+    display: none;
+  }
+
+  .table-wrap tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    column-gap: 1rem;
+    row-gap: 0.25rem;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .table-wrap tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .table-wrap td {
+    padding: 0;
+    border-bottom: 0;
+  }
+
+  .table-wrap td:last-child {
+    grid-column: 1 / -1;
+    font-size: 0.875rem;
   }
 }

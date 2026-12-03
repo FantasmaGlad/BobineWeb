@@ -25,33 +25,6 @@ jobs:
     permissions:
       contents: read
 
-  changes:
-    name: Fichiers modifiés
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    outputs:
-      security: ${{ steps.diff.outputs.security }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 0
-      - id: diff
-        env:
-          BEFORE: ${{ github.event.before }}
-        run: |
-          set -eu
-          if [ "${GITHUB_EVENT_NAME}" = "schedule" ]; then
-            echo "security=false" >> "$GITHUB_OUTPUT"
-          elif [ "${GITHUB_EVENT_NAME}" = "workflow_dispatch" ] || [ -z "${BEFORE:-}" ] \
-             || [ "$BEFORE" = "0000000000000000000000000000000000000000" ] \
-             || ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
-            echo "security=true" >> "$GITHUB_OUTPUT"
-          elif git diff --name-only "$BEFORE" "$GITHUB_SHA" | grep -q '^security/'; then
-            echo "security=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "security=false" >> "$GITHUB_OUTPUT"
-          fi
-
   deploy-web:
     name: Déployer le site
     needs: verify
@@ -104,49 +77,3 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - run: bash scripts/ci/indexnow.sh https://bobine.fit
-
-  deploy-security:
-    name: Publier le site de sécurité
-    needs: [verify, changes]
-    if: needs.changes.outputs.security == 'true'
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
-      deployments: write
-    environment:
-      name: github-pages
-      url: https://security.bobine.fit
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Archive du site
-        run: tar --dereference --hard-dereference --directory security/site -cf "$RUNNER_TEMP/artifact.tar" .
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: github-pages
-          path: ${{ runner.temp }}/artifact.tar
-          retention-days: 1
-          if-no-files-found: error
-      - id: deployment
-        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
-      - name: Garder les trois derniers déploiements
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh api "repos/$GITHUB_REPOSITORY/deployments?environment=github-pages&per_page=100" --paginate -q '.[].id' \
-            | tail -n +4 | while read -r id; do
-              gh api -X POST "repos/$GITHUB_REPOSITORY/deployments/$id/statuses" -f state=inactive > /dev/null
-              gh api -X DELETE "repos/$GITHUB_REPOSITORY/deployments/$id" > /dev/null
-            done
-
-  smoke-security:
-    name: Tests en direct du site de sécurité
-    needs: deploy-security
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - run: bash scripts/ci/smoke-security.sh https://security.bobine.fit

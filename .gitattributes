@@ -1,8 +1,6 @@
 * text=auto eol=lf
 
 public/.well-known/** -text
-security/site/.well-known/** -text
-security/site/security.asc -text
 
 *.mp4 binary
 *.webp binary

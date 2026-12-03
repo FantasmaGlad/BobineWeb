@@ -1,11 +1,11 @@
 # Bobine
 
-> Bobine is free software (AGPL-3.0) that plays and schedules videos and music on the screens and speakers of a gym or fitness studio. It runs on a local machine and works offline: no account, no subscription, no cloud service.
+> Bobine is a free application that plays and schedules videos and music on the screens and speakers of a gym or fitness studio. It runs on a local machine and works offline: no account, no subscription, no cloud service.
 
 ## Facts
 - Name: Bobine. Website: https://bobine.fit
 - Author: Clément Barillot (FantasmaGlad). Contact: clement.barillot@bobine.fit
-- License: AGPL-3.0. Source: https://github.com/FantasmaGlad/Bobine
+- Source code: https://github.com/FantasmaGlad/Bobine
 - Releases (Stable, Beta, Canary): https://github.com/FantasmaGlad/Bobine/releases
 - Stack: Python and FastAPI, SQLite, FFmpeg, Next.js, HTML5 video playback. Local web interface on port 1903, works offline.
 - Internet is needed to download and update, not to play.

@@ -8,7 +8,7 @@ export const LEGAL_COPY: Record<Locale, LegalCopy> = {
     sections: [
       {
         heading: "1. Éditeur et direction de publication",
-        body: "Le site bobine.fit est édité à titre personnel et indépendant par Clément Barillot (FantasmaGlad), directeur de la publication (LCEN). Contact : clement.barillot@bobine.fit. Dépôt du logiciel : github.com/FantasmaGlad/Bobine.",
+        body: "Le site bobine.fit est édité par Clément Barillot (FantasmaGlad), directeur de la publication (LCEN). Contact : clement.barillot@bobine.fit. Dépôt du logiciel : github.com/FantasmaGlad/Bobine.",
       },
       {
         heading: "2. Hébergement et infrastructure",
@@ -16,11 +16,11 @@ export const LEGAL_COPY: Record<Locale, LegalCopy> = {
       },
       {
         heading: "3. Licence et propriété intellectuelle",
-        body: "Le logiciel Bobine est distribué sous licence libre GNU AGPL-3.0, sans vente ni abonnement. Le code source de bobine.fit est publié en consultation seule (tous droits réservés). Les marques et logos tiers cités (Debian, Ubuntu, Fedora, Arch Linux, Linux, Windows, macOS, Android, Android TV, GitHub) appartiennent à leurs titulaires respectifs.",
+        body: "Le logiciel Bobine est gratuit, sans vente ni abonnement ; sa licence figure dans son dépôt (github.com/FantasmaGlad/Bobine). Le code source de bobine.fit est publié en consultation seule (tous droits réservés). Les marques et logos tiers cités (Debian, Ubuntu, Fedora, Arch Linux, Linux, Windows, macOS, Android, Android TV, GitHub, GitLab) appartiennent à leurs titulaires respectifs.",
       },
       {
         heading: "4. Absence de garantie",
-        body: "Le logiciel et sa documentation sont fournis en l'état, sans garantie expresse ou implicite, conformément à la licence AGPL-3.0.",
+        body: "Le logiciel et sa documentation sont fournis en l'état, sans garantie expresse ou implicite, conformément à sa licence.",
       },
     ],
   },
@@ -30,7 +30,7 @@ export const LEGAL_COPY: Record<Locale, LegalCopy> = {
     sections: [
       {
         heading: "1. Publisher",
-        body: "bobine.fit is independently published and maintained by Clément Barillot (FantasmaGlad), publication director under French law (LCEN). Contact: clement.barillot@bobine.fit. Software repository: github.com/FantasmaGlad/Bobine.",
+        body: "bobine.fit is published by Clément Barillot (FantasmaGlad), publication director under French law (LCEN). Contact: clement.barillot@bobine.fit. Software repository: github.com/FantasmaGlad/Bobine.",
       },
       {
         heading: "2. Hosting and infrastructure",
@@ -38,11 +38,11 @@ export const LEGAL_COPY: Record<Locale, LegalCopy> = {
       },
       {
         heading: "3. License and intellectual property",
-        body: "The Bobine software is free software under GNU AGPL-3.0, with no sales or subscriptions. The bobine.fit website source is published view-only (all rights reserved). Third-party names and marks (Debian, Ubuntu, Fedora, Arch Linux, Linux, Windows, macOS, Android, Android TV, GitHub) belong to their respective owners.",
+        body: "The Bobine software is free of charge, with no sales or subscriptions; its license is in its repository (github.com/FantasmaGlad/Bobine). The bobine.fit website source is published view-only (all rights reserved). Third-party names and marks (Debian, Ubuntu, Fedora, Arch Linux, Linux, Windows, macOS, Android, Android TV, GitHub, GitLab) belong to their respective owners.",
       },
       {
         heading: "4. No warranty",
-        body: "The software and documentation are provided as is, without warranty of any kind, under the GNU AGPL-3.0 license.",
+        body: "The software and documentation are provided as is, without warranty of any kind, under its license.",
       },
     ],
   },

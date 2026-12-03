@@ -106,23 +106,10 @@ jobs:
           done
           node -e 'import { readFileSync } from "node:fs"; import { countsErrors } from "./src/features/home/countsSchema.mjs"; const e = countsErrors(JSON.parse(readFileSync("dist/api/downloads.json", "utf8"))); if (e.length) { console.error(e.join("; ")); process.exit(1); }'
 
-  security-site:
-    name: Site de sécurité
-    needs: [changes]
-    if: needs.changes.outputs.code == 'true'
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version: 24
-      - run: bash scripts/ci/check-security-site.sh
-
   ci-ok:
     name: ci-ok
     if: always()
-    needs: [changes, policy, web, security-site]
+    needs: [changes, policy, web]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

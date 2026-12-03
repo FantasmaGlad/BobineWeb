@@ -103,7 +103,8 @@ pre {
   background: var(--sunk);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  overflow-x: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
   font-size: 0.875rem;
   line-height: 1.55;
 }
@@ -117,4 +118,13 @@ pre {
   color: var(--muted);
   font-size: 1.125rem;
   margin-top: 0.875rem;
+}
+
+html,
+* {
+  scrollbar-width: none;
+}
+
+*::-webkit-scrollbar {
+  display: none;
 }

@@ -44,3 +44,15 @@
   align-items: center;
   color: var(--text);
 }
+
+@media (max-width: 480px) {
+  .site-header__bar {
+    flex-wrap: wrap;
+    row-gap: 0.5rem;
+    padding-block: 0.75rem;
+  }
+
+  .site-header__nav {
+    gap: 1rem;
+  }
+}

@@ -12,8 +12,8 @@ export function HomePage({ locale }: { locale: Locale }) {
       <h1>Bobine</h1>
       <p className="lead">
         {isEn
-          ? "Offline-first video playout, member kiosk, coach console and club radio for gyms and studios. Free software under AGPL-3.0, no account, no telemetry."
-          : "Régie vidéo hors ligne, borne adhérents, pupitre coach et radio pour salles de sport et studios. Logiciel libre sous AGPL-3.0, sans compte ni télémétrie."}
+          ? "Offline-first video playout, member kiosk, coach console and club radio for gyms and studios. Free of charge, with no account and no telemetry."
+          : "Régie vidéo hors ligne, borne adhérents, pupitre coach et radio pour salles de sport et studios. Logiciel gratuit, sans compte ni télémétrie."}
       </p>
       <ReleaseMetrics locale={locale} />
       <h2>{isEn ? "Download" : "Téléchargement"}</h2>

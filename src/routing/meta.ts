@@ -10,8 +10,8 @@ export const TITLES: Record<PageId, Record<Locale, string>> = {
 
 const DESCRIPTIONS: Record<PageId, Record<Locale, string>> = {
   home: {
-    fr: "Régie vidéo hors ligne, borne adhérents, pupitre coach et radio pour salles de sport sous AGPL-3.0.",
-    en: "Offline-first video playout, member kiosk, coach console and club radio for gyms under AGPL-3.0.",
+    fr: "Logiciel gratuit de régie vidéo hors ligne, borne adhérents, pupitre coach et radio pour salles de sport.",
+    en: "Free offline-first video playout, member kiosk, coach console and club radio for gyms.",
   },
   commands: {
     fr: "Référence de la commande bobine : sous-commandes, arguments et codes de sortie.",
@@ -22,8 +22,8 @@ const DESCRIPTIONS: Record<PageId, Record<Locale, string>> = {
     en: "Reference of Bobine's local HTTP API: routes, parameters and error codes.",
   },
   legal: {
-    fr: "Mentions légales de bobine.fit : éditeur, hébergement et licences.",
-    en: "Legal notice for bobine.fit: publisher, hosting and licenses.",
+    fr: "Mentions légales de bobine.fit : éditeur, hébergement et propriété intellectuelle.",
+    en: "Legal notice for bobine.fit: publisher, hosting and intellectual property.",
   },
   privacy: {
     fr: "Politique de confidentialité de bobine.fit : zéro cookie, zéro traceur, droits RGPD.",

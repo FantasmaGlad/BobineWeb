@@ -24,8 +24,8 @@ export function Footer({
           </div>
           <p className="muted">
             {isEn
-              ? "Offline-first video playout and club radio under AGPL-3.0."
-              : "Régie vidéo hors ligne et radio pour salles de sport, sous AGPL-3.0."}
+              ? "Free offline-first video playout and club radio for gyms."
+              : "Régie vidéo hors ligne et radio gratuites pour salles de sport."}
           </p>
           <p className="muted">{`Bobine ${RELEASE.version}`}</p>
         </div>

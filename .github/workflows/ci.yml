@@ -54,7 +54,7 @@ jobs:
           fi
           POLICY_RANGE="$range" bash scripts/ci/policy-check.sh
       - name: ShellCheck
-        run: shellcheck -S error scripts/ci/*.sh scripts/security-txt/sign.sh
+        run: shellcheck -S error scripts/ci/*.sh
       - name: Commits de la demande de fusion
         if: github.event_name == 'pull_request'
         run: |

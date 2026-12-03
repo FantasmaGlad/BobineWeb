@@ -4,7 +4,6 @@ BASE=${1:?base URL}
 CHECK_WWW=${2:-}
 cd "$(git rev-parse --show-toplevel)"
 
-BASE=$(node scripts/ci/deployment-origin.mjs "$BASE")
 
 get() {
   local path=$1; shift

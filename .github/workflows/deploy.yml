@@ -30,23 +30,43 @@ jobs:
     needs: verify
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+      deployments: write
     environment:
-      name: production
+      name: github-pages
       url: https://bobine.fit
-    outputs:
-      url: ${{ steps.deploy.outputs.url }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 24
-      - id: deploy
-        uses: ./.github/actions/deploy-vercel
+      - run: npm ci
+      - name: Build statique
+        run: npm run build
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Archive du site
+        run: tar --dereference --hard-dereference --directory dist -cf "$RUNNER_TEMP/artifact.tar" .
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          target: production
-          token: ${{ secrets.VERCEL_TOKEN }}
-          org-id: ${{ vars.VERCEL_TEAM_ID }}
-          project-id: ${{ vars.VERCEL_PROJECT_ID }}
+          name: github-pages
+          path: ${{ runner.temp }}/artifact.tar
+          retention-days: 1
+          if-no-files-found: error
+      - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+      - name: Garder les deux derniers déploiements
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/deployments?per_page=100" --paginate -q '.[].id' \
+            | tail -n +3 | while read -r id; do
+              gh api -X POST "repos/$GITHUB_REPOSITORY/deployments/$id/statuses" -f state=inactive > /dev/null
+              gh api -X DELETE "repos/$GITHUB_REPOSITORY/deployments/$id" > /dev/null
+            done
 
   smoke-web:
     name: Tests en direct du site
@@ -58,14 +78,7 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 24
-      - run: npm install --global vercel@63.1.2
-      - name: Interroger le déploiement
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-          SMOKE_DEPLOYMENT: ${{ needs.deploy-web.outputs.url }}
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-          VERCEL_ORG_ID: ${{ vars.VERCEL_TEAM_ID }}
-          VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID }}
+      - name: Interroger le site
         run: bash scripts/ci/smoke-web.sh https://bobine.fit
 
   indexnow:

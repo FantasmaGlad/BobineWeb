@@ -8,7 +8,7 @@ Packages listed in [package.json](../package.json) and pinned in [package-lock.j
 
 ## Trademarks and icons
 
-Names and logos belong to their respective owners and are used for identification only: Vercel, Cloudflare, GitHub, GitLab, Debian, Ubuntu, Fedora, Arch Linux, Linux, Microsoft, Windows, Apple, macOS, Google, Android and Android TV.
+Names and logos belong to their respective owners and are used for identification only: Cloudflare, GitHub, GitLab, Debian, Ubuntu, Fedora, Arch Linux, Linux, Microsoft, Windows, Apple, macOS, Google, Android and Android TV.
 
 Icons in `public/images/icons/` are registered in `src/lib/assets.json` and checked by `scripts/ci/check-assets.mjs`.
 

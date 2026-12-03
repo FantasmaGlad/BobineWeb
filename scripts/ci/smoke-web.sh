@@ -4,18 +4,11 @@ BASE=${1:?base URL}
 CHECK_WWW=${2:-}
 cd "$(git rev-parse --show-toplevel)"
 
-BASE=$(node scripts/ci/deployment-origin.mjs "$BASE" site)
-if [ -n "${SMOKE_DEPLOYMENT:-}" ]; then
-  SMOKE_DEPLOYMENT=$(node scripts/ci/deployment-origin.mjs "$SMOKE_DEPLOYMENT" vercel)
-fi
+BASE=$(node scripts/ci/deployment-origin.mjs "$BASE")
 
 get() {
   local path=$1; shift
-  if [ -n "${SMOKE_DEPLOYMENT:-}" ]; then
-    VERCEL_TOKEN="$VERCEL_TOKEN" vercel curl "$path" --deployment "$SMOKE_DEPLOYMENT" --yes -- "$@"
-  else
-    curl "$@" "$BASE$path"
-  fi
+  curl "$@" "$BASE$path"
 }
 
 attempt() {
@@ -86,4 +79,4 @@ attempt check_headers
 attempt check_security_txt
 attempt check_install_script
 [ "$CHECK_WWW" = "--www" ] && attempt check_www
-echo "Site en ligne conforme : ${SMOKE_DEPLOYMENT:-$BASE}"
+echo "Site en ligne conforme : $BASE"

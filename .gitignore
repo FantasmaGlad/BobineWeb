@@ -62,7 +62,6 @@ yarn-error.log*
 pnpm-debug.log*
 firewall-events*.json
 
-.vercel
 
 /assets/
 /design-src/

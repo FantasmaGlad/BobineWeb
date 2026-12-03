@@ -12,7 +12,7 @@ export const LEGAL_COPY: Record<Locale, LegalCopy> = {
       },
       {
         heading: "2. Hébergement et infrastructure",
-        body: "Le site bobine.fit est hébergé par Vercel Inc. (340 S Lemon Ave #4133, Walnut, CA 91789, États-Unis). Le trafic transite par Cloudflare, Inc. (101 Townsend St, San Francisco, CA 94107, États-Unis). Les dépôts packages.bobine.fit et le site security.bobine.fit sont hébergés par GitHub Pages (GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis).",
+        body: "Les sites bobine.fit, packages.bobine.fit et security.bobine.fit sont hébergés par GitHub Pages (GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis). Le trafic transite par Cloudflare, Inc. (101 Townsend St, San Francisco, CA 94107, États-Unis).",
       },
       {
         heading: "3. Licence et propriété intellectuelle",
@@ -34,7 +34,7 @@ export const LEGAL_COPY: Record<Locale, LegalCopy> = {
       },
       {
         heading: "2. Hosting and infrastructure",
-        body: "bobine.fit is hosted by Vercel Inc. (340 S Lemon Ave #4133, Walnut, CA 91789, USA). Traffic passes through Cloudflare, Inc. (101 Townsend St, San Francisco, CA 94107, USA). packages.bobine.fit and security.bobine.fit are hosted on GitHub Pages (GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA).",
+        body: "bobine.fit, packages.bobine.fit and security.bobine.fit are hosted on GitHub Pages (GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA). Traffic passes through Cloudflare, Inc. (101 Townsend St, San Francisco, CA 94107, USA).",
       },
       {
         heading: "3. License and intellectual property",

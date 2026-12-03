@@ -16,7 +16,7 @@ export const PRIVACY_COPY: Record<Locale, LegalCopy> = {
       },
       {
         heading: "3. Prestataires techniques et transferts hors UE",
-        body: "Les connexions sont chiffrées en HTTPS/TLS. L'hébergement et la diffusion s'appuient sur Vercel Inc., Cloudflare, Inc. et GitHub, Inc. (États-Unis), qui traitent des journaux techniques de connexion (adresse IP, requête HTTP) selon leurs propres engagements. Aucune donnée n'est vendue ni cédée.",
+        body: "Les connexions sont chiffrées en HTTPS/TLS. L'hébergement et la diffusion s'appuient sur Cloudflare, Inc. et GitHub, Inc. (États-Unis), qui traitent des journaux techniques de connexion (adresse IP, requête HTTP) selon leurs propres engagements. Aucune donnée n'est vendue ni cédée.",
       },
       {
         heading: "4. Contact par courriel et droits RGPD",
@@ -38,7 +38,7 @@ export const PRIVACY_COPY: Record<Locale, LegalCopy> = {
       },
       {
         heading: "3. Infrastructure providers and transfers",
-        body: "Connections use HTTPS/TLS. Hosting and delivery rely on Vercel Inc., Cloudflare, Inc. and GitHub, Inc. (United States), which process technical connection logs (IP address, HTTP request) under their own privacy policies. No data is sold or shared commercially.",
+        body: "Connections use HTTPS/TLS. Hosting and delivery rely on Cloudflare, Inc. and GitHub, Inc. (United States), which process technical connection logs (IP address, HTTP request) under their own privacy policies. No data is sold or shared commercially.",
       },
       {
         heading: "4. Email contact and GDPR rights",

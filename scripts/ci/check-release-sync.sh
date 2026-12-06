@@ -58,9 +58,9 @@ else
     '{stableTag: $stableTag, taggedVersion: $taggedVersion, developmentVersion: $developmentVersion}' \
     | node scripts/ci/release-version-policy.mjs || fail=1
   echo "Stable publiée : $stable_tag ; VERSION au tag : $tagged_version ; développement : $source_version"
-  fallback="$(sed -n 's/^  tag: "\(V[0-9.]*\)",$/\1/p' src/features/home/release.ts | head -n1)"
+  fallback="$(sed -n 's/^  tag: "\(V[0-9.]*\)",$/\1/p' scripts/build/fetch-release.mjs | head -n1)"
   if [ "$fallback" != "$stable_tag" ]; then
-    echo "::warning::liens de repli du site (src/features/home/release.ts) sur $fallback alors que la Stable publiée est $stable_tag"
+    echo "::warning::liens de repli du site (scripts/build/fetch-release.mjs) sur $fallback alors que la Stable publiée est $stable_tag"
   fi
 fi
 check_channel "Bêta" beta beta

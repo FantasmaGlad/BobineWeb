@@ -16,10 +16,10 @@ const API_COUNTS_PATH = resolve("public/api/downloads.json");
 const VERSION_PATH = resolve("public/version.txt");
 
 const FALLBACK = {
-  tag: "V5.2.2",
-  version: "5.2.2",
-  published: "2026-11-13",
-  publishedAt: "2026-11-13T20:47:21Z",
+  tag: "V6.0.0",
+  version: "6.0.0",
+  published: "2026-11-29",
+  publishedAt: "2026-11-29T16:52:56Z",
 };
 
 async function fetchJsonBounded(url, headers = {}, timeoutMs = 15_000) {

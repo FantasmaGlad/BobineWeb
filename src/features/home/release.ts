@@ -17,13 +17,4 @@ export interface ReleaseInfo {
   countedUntil: string | null;
 }
 
-export const FALLBACK_RELEASE: ReleaseInfo = {
-  tag: "V5.2.2",
-  version: "5.2.2",
-  published: "2026-11-13",
-  publishedAt: "2026-11-13T20:47:21Z",
-  downloads: null,
-  countedUntil: null,
-};
-
 export const RELEASE: ReleaseInfo = generated;

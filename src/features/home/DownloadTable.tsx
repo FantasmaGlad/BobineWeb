@@ -1,22 +1,35 @@
 import type { Locale } from "../../routing/routes";
-import { platformRows } from "./platforms";
+import { type PlatformLink, platformRows } from "./platforms";
 import { RELEASE } from "./release";
 
+const COLUMNS = {
+  fr: { platform: "Plateforme", x64: "Intel ou AMD, 64 bits", arm: "ARM" },
+  en: { platform: "Platform", x64: "Intel or AMD, 64-bit", arm: "ARM" },
+};
+
+function Cell({ link, column, locale }: { link?: PlatformLink; column: string; locale: Locale }) {
+  if (!link) return <td className="download-cell download-cell--none" />;
+  return (
+    <td className="download-cell" data-column={column}>
+      <a href={link.href}>{link.label[locale]}</a>
+    </td>
+  );
+}
+
 export function DownloadTable({ locale }: { locale: Locale }) {
-  const isEn = locale === "en";
-  const rows = platformRows(RELEASE);
+  const columns = COLUMNS[locale];
   return (
     <div className="table-wrap">
       <table>
         <thead>
           <tr>
-            <th>{isEn ? "Platform" : "Plateforme"}</th>
-            <th>{isEn ? "Download" : "Téléchargement"}</th>
-            <th>{isEn ? "Requirements" : "Prérequis"}</th>
+            <th>{columns.platform}</th>
+            <th>{columns.x64}</th>
+            <th>{columns.arm}</th>
           </tr>
         </thead>
         <tbody>
-          {rows.map((row) => (
+          {platformRows(RELEASE).map((row) => (
             <tr key={row.id}>
               <td>
                 <span className="platform-cell">
@@ -30,16 +43,8 @@ export function DownloadTable({ locale }: { locale: Locale }) {
                   <span>{row.label}</span>
                 </span>
               </td>
-              <td>
-                <span className="links-inline">
-                  {row.links.map((item) => (
-                    <a key={item.href} href={item.href}>
-                      {item.label}
-                    </a>
-                  ))}
-                </span>
-              </td>
-              <td className="muted">{row.requirements[locale]}</td>
+              <Cell link={row.x64} column={columns.x64} locale={locale} />
+              <Cell link={row.arm} column={columns.arm} locale={locale} />
             </tr>
           ))}
         </tbody>

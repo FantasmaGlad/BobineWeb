@@ -1,7 +1,9 @@
-import { PACKAGES_URL, type ReleaseInfo, SITE_DOWNLOAD_BASE } from "./release";
+import { type ReleaseInfo, SITE_DOWNLOAD_BASE } from "./release";
+
+type Localized = { fr: string; en: string };
 
 export interface PlatformLink {
-  label: string;
+  label: Localized;
   href: string;
 }
 
@@ -10,8 +12,8 @@ export interface PlatformRow {
   label: string;
   icon: string;
   mono?: boolean;
-  requirements: { fr: string; en: string };
-  links: readonly PlatformLink[];
+  x64?: PlatformLink;
+  arm?: PlatformLink;
 }
 
 interface PlatformSpec {
@@ -19,86 +21,82 @@ interface PlatformSpec {
   label: string;
   icon: string;
   mono?: boolean;
-  requirements: { fr: string; en: string };
-  links: (base: string, v: string) => readonly PlatformLink[];
+  format: Localized;
+  x64?: (v: string) => string;
+  arm?: (v: string) => string;
 }
+
+const INSTALLER: Localized = { fr: "Installeur", en: "Installer" };
+const PACKAGE: Localized = { fr: "Paquet", en: "Package" };
+const same = (text: string): Localized => ({ fr: text, en: text });
 
 const SPECS: readonly PlatformSpec[] = [
   {
     id: "windows",
     label: "Windows 10+",
     icon: "/images/icons/os/windows.svg",
-    requirements: { fr: "Installeur .exe", en: ".exe installer" },
-    links: (b, v) => [
-      { label: "x64", href: `${b}/Bobine-Setup-${v}.exe` },
-      { label: "ARM64", href: `${b}/Bobine-Setup-${v}-arm64.exe` },
-    ],
+    format: INSTALLER,
+    x64: (v) => `Bobine-Setup-${v}.exe`,
+    arm: (v) => `Bobine-Setup-${v}-arm64.exe`,
   },
   {
     id: "macos",
-    label: "macOS",
+    label: "macOS 11+",
     icon: "/images/icons/os/apple.svg",
     mono: true,
-    requirements: { fr: "Apple Silicon, .dmg", en: "Apple Silicon, .dmg" },
-    links: (b, v) => [{ label: "Apple Silicon", href: `${b}/Bobine-${v}.dmg` }],
+    format: same("Apple Silicon"),
+    arm: (v) => `Bobine-${v}.dmg`,
   },
   {
     id: "debian",
-    label: "Debian, Ubuntu",
+    label: "Debian 13+, Ubuntu 24.04+",
     icon: "/images/icons/distros/debian.svg",
-    requirements: { fr: "glibc 2.38+", en: "glibc 2.38+" },
-    links: (b, v) => [
-      { label: "APT", href: `${PACKAGES_URL}/debian/` },
-      { label: "amd64", href: `${b}/bobine_${v}_amd64.deb` },
-      { label: "arm64", href: `${b}/bobine_${v}_arm64.deb` },
-    ],
+    format: same(".deb"),
+    x64: (v) => `bobine_${v}_amd64.deb`,
+    arm: (v) => `bobine_${v}_arm64.deb`,
   },
   {
     id: "fedora",
-    label: "Fedora, RHEL",
+    label: "Fedora 39+, RHEL 10+",
     icon: "/images/icons/distros/fedora.svg",
-    requirements: { fr: "glibc 2.38+", en: "glibc 2.38+" },
-    links: (b, v) => [
-      { label: "DNF", href: `${PACKAGES_URL}/fedora/` },
-      { label: "x86_64", href: `${b}/bobine-${v}-1.x86_64.rpm` },
-      { label: "aarch64", href: `${b}/bobine-${v}-1.aarch64.rpm` },
-    ],
+    format: same(".rpm"),
+    x64: (v) => `bobine-${v}-1.x86_64.rpm`,
+    arm: (v) => `bobine-${v}-1.aarch64.rpm`,
   },
   {
     id: "arch",
     label: "Arch Linux",
     icon: "/images/icons/distros/arch.svg",
-    requirements: { fr: "glibc 2.38+", en: "glibc 2.38+" },
-    links: (b, v) => [
-      { label: "pacman", href: `${PACKAGES_URL}/arch/` },
-      { label: "x86_64", href: `${b}/bobine-${v}-1-x86_64.pkg.tar.zst` },
-      { label: "aarch64", href: `${b}/bobine-${v}-1-aarch64.pkg.tar.zst` },
-    ],
+    format: PACKAGE,
+    x64: (v) => `bobine-${v}-1-x86_64.pkg.tar.zst`,
+    arm: (v) => `bobine-${v}-1-aarch64.pkg.tar.zst`,
   },
   {
     id: "android",
-    label: "Android",
+    label: "Android 14+",
     icon: "/images/icons/os/android.svg",
-    requirements: { fr: "Android 14+, ARM64", en: "Android 14+, ARM64" },
-    links: (b, v) => [{ label: "APK", href: `${b}/Bobine-${v}.apk` }],
+    format: same("APK"),
+    arm: (v) => `Bobine-${v}.apk`,
   },
   {
     id: "androidtv",
-    label: "Android TV",
+    label: "Android TV 14+",
     icon: "/images/icons/os/androidtv.svg",
-    requirements: { fr: "ARM 32/64 bits", en: "ARM 32/64-bit" },
-    links: (b, v) => [{ label: "APK TV", href: `${b}/Bobine-TV-${v}.apk` }],
+    format: same("APK"),
+    arm: (v) => `Bobine-TV-${v}.apk`,
   },
 ];
 
 export function platformRows(release: ReleaseInfo): readonly PlatformRow[] {
   const base = `${SITE_DOWNLOAD_BASE}/${release.tag}`;
+  const link = (spec: PlatformSpec, file?: (v: string) => string) =>
+    file ? { label: spec.format, href: `${base}/${file(release.version)}` } : undefined;
   return SPECS.map((spec) => ({
     id: spec.id,
     label: spec.label,
     icon: spec.icon,
     mono: spec.mono,
-    requirements: spec.requirements,
-    links: spec.links(base, release.version),
+    x64: link(spec, spec.x64),
+    arm: link(spec, spec.arm),
   }));
 }

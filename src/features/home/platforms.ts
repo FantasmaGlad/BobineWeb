@@ -22,6 +22,7 @@ interface PlatformSpec {
   icon: string;
   mono?: boolean;
   format: Localized;
+  x64Format?: Localized;
   x64?: (v: string) => string;
   arm?: (v: string) => string;
 }
@@ -45,6 +46,8 @@ const SPECS: readonly PlatformSpec[] = [
     icon: "/images/icons/os/apple.svg",
     mono: true,
     format: same("Apple Silicon"),
+    x64Format: same("Intel"),
+    x64: (v) => `Bobine-Intel-${v}.dmg`,
     arm: (v) => `Bobine-${v}.dmg`,
   },
   {
@@ -76,6 +79,7 @@ const SPECS: readonly PlatformSpec[] = [
     label: "Android 14+",
     icon: "/images/icons/os/android.svg",
     format: same("APK"),
+    x64: (v) => `Bobine-${v}.apk`,
     arm: (v) => `Bobine-${v}.apk`,
   },
   {
@@ -89,14 +93,14 @@ const SPECS: readonly PlatformSpec[] = [
 
 export function platformRows(release: ReleaseInfo): readonly PlatformRow[] {
   const base = `${SITE_DOWNLOAD_BASE}/${release.tag}`;
-  const link = (spec: PlatformSpec, file?: (v: string) => string) =>
-    file ? { label: spec.format, href: `${base}/${file(release.version)}` } : undefined;
+  const link = (format: Localized, file?: (v: string) => string) =>
+    file ? { label: format, href: `${base}/${file(release.version)}` } : undefined;
   return SPECS.map((spec) => ({
     id: spec.id,
     label: spec.label,
     icon: spec.icon,
     mono: spec.mono,
-    x64: link(spec, spec.x64),
-    arm: link(spec, spec.arm),
+    x64: link(spec.x64Format ?? spec.format, spec.x64),
+    arm: link(spec.format, spec.arm),
   }));
 }

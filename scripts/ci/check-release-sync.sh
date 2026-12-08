@@ -40,7 +40,7 @@ check_channel() {
   for name in \
     "Bobine-Setup-${suffix}.exe" "Bobine-Setup-${suffix}-arm64.exe" \
     "bobine_${suffix}_amd64.deb" "bobine_${suffix}_arm64.deb" \
-    "Bobine-${suffix}.dmg" "Bobine-${suffix}.apk" "Bobine-TV-${suffix}.apk"; do
+    "Bobine-${suffix}.dmg" "Bobine-Intel-${suffix}.dmg" "Bobine-${suffix}.apk" "Bobine-TV-${suffix}.apk"; do
     grep -qxF "$name" <<<"$names" || err "$label ($tag) : fichier $name absent"
   done
   echo "$label ($tag) : fichiers attendus présents"

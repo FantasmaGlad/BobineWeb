@@ -91,7 +91,10 @@ jobs:
         env:
           BOBINE_SOURCE_DIR: ${{ runner.temp }}/bobine-sources
         run: |
-          git clone --depth 1 https://github.com/FantasmaGlad/Bobine.git "$BOBINE_SOURCE_DIR"
+          REPO=https://github.com/FantasmaGlad/Bobine.git
+          TAG=$(git ls-remote --tags --refs --sort=-v:refname "$REPO" 'V[0-9]*' | head -n 1 | sed 's#.*refs/tags/##')
+          test -n "$TAG"
+          git clone --depth 1 --branch "$TAG" "$REPO" "$BOBINE_SOURCE_DIR"
           node scripts/ci/check-app-parity.mjs "$BOBINE_SOURCE_DIR"
       - name: Build statique
         run: npm run build

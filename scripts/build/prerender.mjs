@@ -46,6 +46,8 @@ async function main() {
     join(DIST, "404.html"),
     fillTemplate(template, "en", entry.headTags(null), entry.renderPath("/404")),
   );
+  await writeFile(join(DIST, "llms.txt"), entry.buildLlms("en"));
+  await writeFile(join(DIST, "fr", "llms.txt"), entry.buildLlms("fr"));
   await writeSiteFiles(DIST, entry.SITE_URL, paths);
   await rm(SSR_DIR, { recursive: true, force: true });
 }

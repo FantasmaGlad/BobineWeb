@@ -1,7 +1,12 @@
+import { platformRows } from "../features/home/platforms";
+import { MIRROR_URL, RELEASE, REPOSITORY_URL } from "../features/home/release";
 import { type Locale, type MatchedRoute, type PageId, routePath, SITE_URL } from "./routes";
 
 export const TITLES: Record<PageId, Record<Locale, string>> = {
-  home: { fr: "Bobine", en: "Bobine" },
+  home: {
+    fr: "Bobine : régie vidéo et radio pour salles de sport",
+    en: "Bobine: video playout and club radio for gyms",
+  },
   commands: { fr: "Commande bobine - Bobine", en: "The bobine command - Bobine" },
   api: { fr: "API HTTP - Bobine", en: "HTTP API - Bobine" },
   legal: { fr: "Mentions légales - Bobine", en: "Legal notice - Bobine" },
@@ -31,6 +36,50 @@ const DESCRIPTIONS: Record<PageId, Record<Locale, string>> = {
   },
 };
 
+const OG_LOCALE: Record<Locale, string> = { fr: "fr_FR", en: "en_US" };
+const SITE_NAME = "Bobine";
+
+function softwareApplication(route: MatchedRoute, url: string): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: SITE_NAME,
+    description: DESCRIPTIONS.home[route.locale],
+    url,
+    applicationCategory: "MultimediaApplication",
+    operatingSystem: platformRows(RELEASE)
+      .map((row) => row.label)
+      .join(", "),
+    softwareVersion: RELEASE.version,
+    datePublished: RELEASE.published,
+    isAccessibleForFree: true,
+    downloadUrl: `${REPOSITORY_URL}/releases/tag/${RELEASE.tag}`,
+    sameAs: [REPOSITORY_URL, MIRROR_URL],
+  };
+}
+
+function breadcrumbs(route: MatchedRoute, url: string): Record<string, unknown> {
+  const item = (position: number, name: string, href: string) => ({
+    "@type": "ListItem",
+    position,
+    name,
+    item: href,
+  });
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      item(1, SITE_NAME, `${SITE_URL}${routePath(route.locale, "home")}`),
+      item(2, TITLES[route.page][route.locale].replace(/ - Bobine$/, ""), url),
+    ],
+  };
+}
+
+function structuredData(route: MatchedRoute, url: string): string {
+  const data = route.page === "home" ? softwareApplication(route, url) : breadcrumbs(route, url);
+  return `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>`;
+}
+
 export function headTags(route: MatchedRoute | null): string {
   if (!route) {
     return '<title>404 - Bobine</title>\n  <meta name="robots" content="noindex">';
@@ -40,6 +89,7 @@ export function headTags(route: MatchedRoute | null): string {
   const canonical = `${SITE_URL}${routePath(route.locale, route.page)}`;
   const frUrl = `${SITE_URL}${routePath("fr", route.page)}`;
   const enUrl = `${SITE_URL}${routePath("en", route.page)}`;
+  const other: Locale = route.locale === "fr" ? "en" : "fr";
   return [
     `<title>${title}</title>`,
     `<meta name="description" content="${description}">`,
@@ -47,9 +97,17 @@ export function headTags(route: MatchedRoute | null): string {
     `<link rel="alternate" hreflang="fr" href="${frUrl}">`,
     `<link rel="alternate" hreflang="en" href="${enUrl}">`,
     `<link rel="alternate" hreflang="x-default" href="${enUrl}">`,
+    `<meta property="og:site_name" content="${SITE_NAME}">`,
     `<meta property="og:title" content="${title}">`,
     `<meta property="og:description" content="${description}">`,
     `<meta property="og:url" content="${canonical}">`,
     `<meta property="og:type" content="website">`,
+    `<meta property="og:locale" content="${OG_LOCALE[route.locale]}">`,
+    `<meta property="og:locale:alternate" content="${OG_LOCALE[other]}">`,
+    `<meta property="og:image" content="${SITE_URL}/logo_bobine_entier.png">`,
+    `<meta property="og:image:width" content="1280">`,
+    `<meta property="og:image:height" content="470">`,
+    `<meta property="og:image:alt" content="Bobine">`,
+    structuredData(route, canonical),
   ].join("\n  ");
 }

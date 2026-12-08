@@ -108,10 +108,11 @@ jobs:
         run: |
           set -eu
           test -f dist/.nojekyll
-          for f in index.html 404.html robots.txt sitemap.xml manifest.webmanifest llms.txt version.txt api/downloads.json install.ps1 install-ps1-source.json .well-known/security.txt fr/index.html en/index.html fr/commandes/index.html en/commands/index.html fr/api/index.html en/api/index.html fr/mentions-legales/index.html en/legal-notice/index.html fr/confidentialite/index.html en/privacy/index.html; do
+          for f in index.html 404.html robots.txt sitemap.xml manifest.webmanifest llms.txt fr/llms.txt version.txt api/downloads.json install.ps1 install-ps1-source.json .well-known/security.txt fr/index.html en/index.html fr/commandes/index.html en/commands/index.html fr/api/index.html en/api/index.html fr/mentions-legales/index.html en/legal-notice/index.html fr/confidentialite/index.html en/privacy/index.html; do
             test -s "dist/$f" || { echo "::error::missing dist/$f"; exit 1; }
           done
           node -e 'import { readFileSync } from "node:fs"; import { countsErrors } from "./src/features/home/countsSchema.mjs"; const e = countsErrors(JSON.parse(readFileSync("dist/api/downloads.json", "utf8"))); if (e.length) { console.error(e.join("; ")); process.exit(1); }'
+          node scripts/ci/check-llms.mjs dist
 
   workflow-checks:
     name: Workflow checks (actionlint, zizmor)

@@ -22,6 +22,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
+          persist-credentials: false
       - id: scope
         env:
           BASE: ${{ github.event.pull_request.base.sha }}
@@ -43,6 +44,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
+          persist-credentials: false
       - name: Entrées, secrets, emoji, commits poussés
         env:
           BEFORE: ${{ github.event.before }}
@@ -72,6 +74,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 24
@@ -109,18 +113,36 @@ jobs:
           done
           node -e 'import { readFileSync } from "node:fs"; import { countsErrors } from "./src/features/home/countsSchema.mjs"; const e = countsErrors(JSON.parse(readFileSync("dist/api/downloads.json", "utf8"))); if (e.length) { console.error(e.join("; ")); process.exit(1); }'
 
+  workflow-checks:
+    name: Workflow checks (actionlint, zizmor)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install actionlint and zizmor
+        run: pip install --quiet --require-hashes -r .github/pip/workflow-checks.txt
+      - name: actionlint
+        run: actionlint
+      - name: zizmor
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: zizmor --format plain .
+
   ci-ok:
     name: ci-ok
     if: always()
-    needs: [changes, policy, web]
+    needs: [changes, policy, web, workflow-checks]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - name: Tous les contrôles sont verts
+        env:
+          results: ${{ join(needs.*.result, ' ') }}
+          code: ${{ needs.changes.outputs.code }}
         run: |
           set -eu
-          results='${{ join(needs.*.result, ' ') }}'
-          code='${{ needs.changes.outputs.code }}'
           echo "résultats : $results (code : $code)"
           for r in $results; do
             [ "$r" = "success" ] || { [ "$code" = false ] && [ "$r" = skipped ]; } || { echo "::error::un contrôle a échoué ou a été ignoré ($r)"; exit 1; }

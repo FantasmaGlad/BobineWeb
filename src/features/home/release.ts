@@ -7,6 +7,9 @@ export const PACKAGES_URL = "https://packages.bobine.fit";
 export const SITE_DOWNLOAD_BASE = `${PACKAGES_URL}/dl/site`;
 export const SECURITY_URL = "https://security.bobine.fit";
 export const SIGNING_KEY_FINGERPRINT = "B77D 96D7 2F84 F36A CAA3 F872 9CBF 497D 829E E15A";
+export const DOCS_URL = "https://docs.bobine.fit";
+export const WINDOWS_INSTALL = "irm https://bobine.fit/install.ps1 | iex";
+export const HOMEBREW_INSTALL = "brew install --cask fantasmaglad/bobine/bobine";
 
 export interface ReleaseInfo {
   tag: string;

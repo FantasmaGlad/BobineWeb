@@ -1,5 +1,6 @@
 import type { Locale } from "../../routing/routes";
 import { DownloadTable } from "./DownloadTable";
+import { LEAD } from "./lead";
 import { ReleaseMetrics } from "./ReleaseMetrics";
 import { REPOSITORY_URL } from "./release";
 import { TerminalInstall } from "./TerminalInstall";
@@ -10,11 +11,7 @@ export function HomePage({ locale }: { locale: Locale }) {
   return (
     <div className="wrap page">
       <h1>Bobine</h1>
-      <p className="lead">
-        {isEn
-          ? "Offline-first video playout, member kiosk, coach console and club radio for gyms and studios. Free of charge, with no account and no telemetry."
-          : "Régie vidéo hors ligne, borne adhérents, pupitre coach et radio pour salles de sport et studios. Logiciel gratuit, sans compte ni télémétrie."}
-      </p>
+      <p className="lead">{LEAD[locale]}</p>
       <ReleaseMetrics locale={locale} />
       <h2>{isEn ? "Download" : "Téléchargement"}</h2>
       <p className="muted">

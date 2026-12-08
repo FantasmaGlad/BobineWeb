@@ -13,5 +13,5 @@
       "!src/features/home/release.generated.json"
     ]
   },
-  "linter": { "enabled": true, "rules": { "preset": "none" } }
+  "linter": { "enabled": true, "rules": { "preset": "recommended" } }
 }

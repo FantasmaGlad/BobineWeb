@@ -84,7 +84,7 @@ jobs:
         with:
           node-version: 24
       - name: Interroger le site
-        run: bash scripts/ci/smoke-web.sh https://bobine.fit
+        run: bash scripts/ci/smoke-web.sh https://bobine.fit --www
 
   indexnow:
     name: Signaler les pages aux moteurs (IndexNow)

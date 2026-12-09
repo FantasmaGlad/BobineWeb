@@ -1,4 +1,4 @@
-name: Déploiement
+name: Deploy
 
 on:
   push:
@@ -20,13 +20,13 @@ concurrency:
 
 jobs:
   verify:
-    name: Validation
+    name: Checks
     uses: ./.github/workflows/ci.yml # zizmor: ignore[self-repository] actionlint 1.7.12 rejects uses: $/ (rhysd/actionlint#711)
     permissions:
       contents: read
 
   deploy-web:
-    name: Déployer le site
+    name: Deploy the site
     needs: verify
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -47,11 +47,11 @@ jobs:
         with:
           node-version: 24
       - run: npm ci
-      - name: Build statique
+      - name: Static build
         run: npm run build
         env:
           GITHUB_TOKEN: ${{ github.token }}
-      - name: Archive du site
+      - name: Site archive
         run: tar --dereference --hard-dereference --directory dist -cf "$RUNNER_TEMP/artifact.tar" .
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -76,7 +76,7 @@ jobs:
             done
 
   smoke-web:
-    name: Tests en direct du site
+    name: Checks of the published site
     needs: deploy-web
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -87,11 +87,11 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 24
-      - name: Interroger le site
+      - name: Query the site
         run: bash scripts/ci/smoke-web.sh https://bobine.fit --www
 
   indexnow:
-    name: Signaler les pages aux moteurs (IndexNow)
+    name: Report the pages to search engines (IndexNow)
     needs: smoke-web
     runs-on: ubuntu-latest
     timeout-minutes: 10

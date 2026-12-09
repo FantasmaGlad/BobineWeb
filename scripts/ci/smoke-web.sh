@@ -41,7 +41,7 @@ check_headers() {
   local h name
   h=$(get /fr -sSI --max-time 30)
   for name in strict-transport-security x-content-type-options referrer-policy x-frame-options; do
-    grep -qi "^$name:" <<< "$h" || { echo "en-tête absent : $name"; return 1; }
+    grep -qi "^$name:" <<< "$h" || { echo "missing header: $name"; return 1; }
   done
 }
 
@@ -53,7 +53,7 @@ check_security_txt() {
   get /.well-known/security.txt -fsS --max-time 30 -o "$txt" || true
   out=$(gpg --homedir "$gh" --batch --status-fd 1 --verify "$txt" 2>/dev/null || true)
   rm -rf "$gh" "$txt"
-  grep -q "VALIDSIG $fpr" <<< "$out" || { echo "signature de security.txt invalide"; return 1; }
+  grep -q "VALIDSIG $fpr" <<< "$out" || { echo "invalid signature of security.txt"; return 1; }
 }
 
 check_install_script() {
@@ -69,7 +69,7 @@ check_install_script() {
 check_www() {
   local loc
   loc=$(curl -sSI --max-time 30 "https://www.${BASE#https://}/" | tr -d '\r' | sed -n 's/^[Ll]ocation: //p' | head -n1)
-  case "$loc" in "$BASE"*) ;; *) echo "redirection www inattendue : ${loc:-aucune}"; return 1 ;; esac
+  case "$loc" in "$BASE"*) ;; *) echo "unexpected www redirect: ${loc:-none}"; return 1 ;; esac
 }
 
 attempt check_pages
@@ -78,4 +78,4 @@ attempt check_headers
 attempt check_security_txt
 attempt check_install_script
 [ "$CHECK_WWW" = "--www" ] && attempt check_www
-echo "Site en ligne conforme : $BASE"
+echo "Published site as expected: $BASE"

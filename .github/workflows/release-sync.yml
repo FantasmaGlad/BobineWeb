@@ -1,4 +1,4 @@
-name: Cohérence avec les releases Bobine
+name: Consistency with the Bobine releases
 
 on:
   schedule:
@@ -19,7 +19,7 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 24
-      - name: Contrôler la cohérence
+      - name: Check the consistency
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: bash scripts/ci/check-release-sync.sh

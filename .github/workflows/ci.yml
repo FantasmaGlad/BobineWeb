@@ -13,7 +13,7 @@ concurrency:
 
 jobs:
   changes:
-    name: Portée
+    name: Scope
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
@@ -37,7 +37,7 @@ jobs:
           fi
 
   policy:
-    name: Politique du dépôt
+    name: Repository policy
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -45,7 +45,7 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - name: Entrées, secrets, emoji, commits poussés
+      - name: Entries, secrets, emoji, pushed commits
         env:
           BEFORE: ${{ github.event.before }}
         run: |
@@ -57,12 +57,12 @@ jobs:
           POLICY_RANGE="$range" bash scripts/ci/policy-check.sh
       - name: ShellCheck
         run: shellcheck -S error scripts/ci/*.sh
-      - name: Commits de la demande de fusion
+      - name: Commits of the pull request
         if: github.event_name == 'pull_request'
         run: |
           set -euo pipefail
           if git log --format='%B' "origin/${GITHUB_BASE_REF}..HEAD" | grep -iE '^co-authored-by:'; then
-            echo "::error::Trailer de co-auteur interdit"
+            echo "::error::Co-author trailer not allowed"
             exit 1
           fi
 
@@ -85,13 +85,13 @@ jobs:
         run: node scripts/build/fetch-release.mjs --sample && npx tsc --noEmit
       - name: Lint
         run: npm run lint
-      - name: Tests unitaires
+      - name: Unit tests
         run: npm test
-      - name: Contraste du thème ardoise
+      - name: Contrast of the slate theme
         run: node scripts/ci/check-contrast.mjs
-      - name: Icônes de marque
+      - name: Brand icons
         run: node scripts/ci/check-assets.mjs
-      - name: Parité de la référence avec l'application
+      - name: Parity of the reference with the application
         env:
           BOBINE_SOURCE_DIR: ${{ runner.temp }}/bobine-sources
         run: |
@@ -100,11 +100,11 @@ jobs:
           test -n "$TAG"
           git clone --depth 1 --branch "$TAG" "$REPO" "$BOBINE_SOURCE_DIR"
           node scripts/ci/check-app-parity.mjs "$BOBINE_SOURCE_DIR"
-      - name: Build statique
+      - name: Static build
         run: npm run build
         env:
           GITHUB_TOKEN: ${{ github.token }}
-      - name: Vérifier les sorties statiques
+      - name: Check the static output
         run: |
           set -eu
           test -f dist/.nojekyll
@@ -138,13 +138,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Tous les contrôles sont verts
+      - name: Every check is green
         env:
           results: ${{ join(needs.*.result, ' ') }}
           code: ${{ needs.changes.outputs.code }}
         run: |
           set -eu
-          echo "résultats : $results (code : $code)"
+          echo "results: $results (code: $code)"
           for r in $results; do
-            [ "$r" = "success" ] || { [ "$code" = false ] && [ "$r" = skipped ]; } || { echo "::error::un contrôle a échoué ou a été ignoré ($r)"; exit 1; }
+            [ "$r" = "success" ] || { [ "$code" = false ] && [ "$r" = skipped ]; } || { echo "::error::a check failed or was skipped ($r)"; exit 1; }
           done

@@ -8,40 +8,40 @@ err() { echo "::error::$*"; fail=1; }
 while IFS= read -r top; do
   case "$top" in
     .github|.gitignore|.gitattributes) ;;
-    .*) err "Entrée cachée non autorisée à la racine : $top" ;;
+    .*) err "Hidden entry not allowed at the root: $top" ;;
   esac
 done < <(git ls-files | cut -d/ -f1 | sort -u)
 
 while IFS= read -r f; do
   case "$f" in
     README.md) ;;
-    *) err "Fichier Markdown non autorisé à la racine : $f" ;;
+    *) err "Markdown file not allowed at the root: $f" ;;
   esac
 done < <(git ls-files | grep -E '^[^/]+\.md$' || true)
 
 forbidden='(^|/)(\.env(\..*)?|id_(rsa|ed25519|ecdsa)[^/]*|hs_ed25519_[^/]*|[^/]*\.(pem|key|p12|pfx|jks|keystore|bundle|tar|tgz|tar\.gz|gpg|kdbx))$'
 if git ls-files | grep -E "$forbidden" | grep .; then
-  err "Fichier sensible suivi par Git (liste ci-dessus)"
+  err "Sensitive file tracked by Git (listed above)"
 fi
 
 excl=(':!package-lock.json' ':!scripts/ci/policy-check.sh')
 secret='sk-or-v1-[0-9a-f]{20,}|sk-[A-Za-z0-9]{32,}|hf_[A-Za-z0-9]{30,}|gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z_-]{35}|xox[baprs]-[A-Za-z0-9-]{10,}|-----BEGIN ([A-Z]+ )?PRIVATE KEY'
 if git grep -InE "$secret" -- . "${excl[@]}"; then
-  err "Secret probable dans un fichier suivi (liste ci-dessus)"
+  err "Probable secret in a tracked file (listed above)"
 fi
 
 if LC_ALL=C.UTF-8 git grep -InP '[\x{1F000}-\x{1FAFF}]' -- . "${excl[@]}"; then
-  err "Emoji trouvé (liste ci-dessus) : utiliser une icône SVG filaire ou de la typographie"
+  err "Emoji found (listed above): use a line SVG icon or typography"
 fi
 
 if [ -n "${POLICY_RANGE:-}" ]; then
   if git log --format='%B' "$POLICY_RANGE" | grep -iE '^co-authored-by:' | grep -viE '^co-authored-by: *(dependabot|github-actions)\[bot\] <'; then
-    err "Trailer de co-auteur interdit dans un commit"
+    err "Co-author trailer not allowed in a commit"
   fi
   bad=$(git log --format='%h %ae %ce' "$POLICY_RANGE" | grep -vE '@users\.noreply\.github\.com.*@users\.noreply\.github\.com|noreply@github\.com' || true)
   if [ -n "$bad" ]; then
     echo "$bad"
-    err "Adresse d'auteur ou de committer qui n'est pas une adresse noreply GitHub"
+    err "Author or committer address that is not a GitHub noreply address"
   fi
 fi
 
@@ -50,4 +50,4 @@ if [ "$fail" -ne 0 ]; then
 fi
 node scripts/ci/check-images.mjs
 node scripts/ci/check-csaf.mjs
-echo "Politique du dépôt respectée."
+echo "Repository policy respected."

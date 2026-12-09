@@ -9,7 +9,7 @@ const COPIES = [
 
 const source = process.argv[2] ?? process.env.BOBINE_SOURCE_DIR;
 if (!source || !existsSync(source)) {
-  console.log("::warning::sources de l'application introuvables : parité non vérifiée.");
+  console.log("::warning::application sources not found: parity not checked.");
   process.exit(0);
 }
 const stale = COPIES.filter(
@@ -17,8 +17,8 @@ const stale = COPIES.filter(
 );
 for (const [ours, theirs] of stale) {
   console.error(
-    `::error::${ours} diffère de ${theirs} de Bobine : recopier le fichier de l'application.`,
+    `::error::${ours} differs from ${theirs} of Bobine: copy the file of the application.`,
   );
 }
 if (stale.length) process.exit(1);
-console.log(`check-app-parity : ${COPIES.length} fichiers identiques à ceux de l'application.`);
+console.log(`check-app-parity: ${COPIES.length} files identical to those of the application.`);

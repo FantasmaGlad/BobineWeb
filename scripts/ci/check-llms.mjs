@@ -19,19 +19,19 @@ function read(path) {
 function coverageErrors(text) {
   const errors = [];
   const need = (fragment, what) => {
-    if (!text.includes(fragment)) errors.push(`${what} absent : ${fragment}`);
+    if (!text.includes(fragment)) errors.push(`${what} missing: ${fragment}`);
   };
-  need(`# Bobine\n\n> `, "en-tête llms.txt");
-  need(RELEASE.version, "version Stable");
-  need(`/releases/tag/${RELEASE.tag}`, "notes de la version Stable");
+  need(`# Bobine\n\n> `, "llms.txt header");
+  need(RELEASE.version, "Stable version");
+  need(`/releases/tag/${RELEASE.tag}`, "notes of the Stable version");
   for (const command of CLI.commands) {
-    need(`### bobine ${command.name}\n`, "commande");
+    need(`### bobine ${command.name}\n`, "command");
     for (const action of command.actions) need(`\`bobine ${command.name} ${action.name}`, "action");
   }
-  for (const option of CLI.options) need(`- \`${option.name}\``, "option commune");
-  for (const exit of CLI.exit_codes) need(`- \`${exit.code}\``, "code de sortie");
+  for (const option of CLI.options) need(`- \`${option.name}\``, "common option");
+  for (const exit of CLI.exit_codes) need(`- \`${exit.code}\``, "exit code");
   for (const group of API.groups) {
-    need(`### /api/${group.name}\n`, "domaine de l'API");
+    need(`### /api/${group.name}\n`, "API domain");
     for (const route of group.routes) need(`\`${route.method} ${route.path}\``, "route");
   }
   return errors;
@@ -39,8 +39,8 @@ function coverageErrors(text) {
 
 function downloadErrors(text, home) {
   const links = [...read(home).matchAll(/href="(https:\/\/packages\.bobine\.fit\/dl\/[^"]+)"/g)];
-  if (links.length === 0) return [`aucun lien de téléchargement dans ${home}`];
-  return links.filter(([, href]) => !text.includes(`(${href})`)).map(([, href]) => `lien absent : ${href}`);
+  if (links.length === 0) return [`no download link in ${home}`];
+  return links.filter(([, href]) => !text.includes(`(${href})`)).map(([, href]) => `missing link: ${href}`);
 }
 
 function linkErrors(text) {
@@ -50,9 +50,9 @@ function linkErrors(text) {
     const clean = path.replace(/\/$/, "");
     const file = /\.[a-z0-9]+$/.test(clean) ? clean : `${clean}/index.html`;
     if (!existsSync(join(DIST, file))) {
-      errors.push(`lien mort : ${url}`);
+      errors.push(`dead link: ${url}`);
     } else if (hash && !read(file).includes(`id="${hash}"`)) {
-      errors.push(`ancre absente : ${url}`);
+      errors.push(`missing anchor: ${url}`);
     }
   }
   return errors;
@@ -60,7 +60,7 @@ function linkErrors(text) {
 
 function punctuationErrors(text) {
   return [...text.matchAll(/https?:\/\/[^\s)`]*[.,;:](?=\s|$)/g)].map(
-    ([url]) => `ponctuation collée au lien : ${url}`,
+    ([url]) => `punctuation attached to the link: ${url}`,
   );
 }
 
@@ -73,9 +73,9 @@ for (const { llms, home } of FILES) {
     ...linkErrors(text),
     ...punctuationErrors(text),
   ];
-  if (/\bundefined\b|\[object |\bNaN\b/.test(text)) errors.push("valeur non rendue");
-  for (const error of errors) console.error(`::error::${llms} : ${error}`);
+  if (/\bundefined\b|\[object |\bNaN\b/.test(text)) errors.push("value not rendered");
+  for (const error of errors) console.error(`::error::${llms}: ${error}`);
   failed ||= errors.length > 0;
-  console.log(`${llms} : ${text.split("\n").length} lignes, ${errors.length} erreur(s)`);
+  console.log(`${llms}: ${text.split("\n").length} lines, ${errors.length} error(s)`);
 }
 process.exit(failed ? 1 : 0);

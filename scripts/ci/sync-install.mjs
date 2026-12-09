@@ -14,27 +14,27 @@ export async function releaseMetadata(tag, request = fetch, name = INSTALLER.nam
   if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
   const endpoint = tag ? `tags/${encodeURIComponent(tag)}` : "latest";
   const response = await request(`${apiRoot}/releases/${endpoint}`, { headers, signal: AbortSignal.timeout(30_000) });
-  if (!response.ok) throw new Error(`Release Stable inaccessible : HTTP ${response.status}`);
+  if (!response.ok) throw new Error(`Stable release unreachable: HTTP ${response.status}`);
   const release = await response.json();
-  if (release.draft !== false || release.prerelease !== false || !/^V?\d+\.\d+\.\d+$/.test(release.tag_name)) throw new Error("Release Stable attendue");
+  if (release.draft !== false || release.prerelease !== false || !/^V?\d+\.\d+\.\d+$/.test(release.tag_name)) throw new Error("Stable release expected");
   const assets = release.assets.filter((asset) => asset.name === name);
-  if (assets.length !== 1) throw new Error(`Un seul asset ${name} est requis`);
+  if (assets.length !== 1) throw new Error(`Exactly one ${name} asset is required`);
   const asset = assets[0];
-  if (!/^sha256:[a-f0-9]{64}$/.test(asset.digest ?? "")) throw new Error("Digest SHA-256 GitHub absent ou invalide");
+  if (!/^sha256:[a-f0-9]{64}$/.test(asset.digest ?? "")) throw new Error("GitHub SHA-256 digest missing or invalid");
   const url = `https://github.com/${repository}/releases/download/${encodeURIComponent(release.tag_name)}/${name}`;
-  if (asset.browser_download_url !== url || !Number.isSafeInteger(asset.size) || asset.size < 2 || asset.size > 2_000_000) throw new Error(`Asset ${name} non conforme`);
+  if (asset.browser_download_url !== url || !Number.isSafeInteger(asset.size) || asset.size < 2 || asset.size > 2_000_000) throw new Error(`Asset ${name} not as expected`);
   return { repository, tag: release.tag_name, release_id: release.id, asset_id: asset.id, url, size: asset.size, sha256: asset.digest.slice(7) };
 }
 
 export function verifyInstaller(script, source) {
-  if (script.length !== source.size || sha256(script) !== source.sha256) throw new Error("L’installateur ne correspond pas au digest de la release");
-  if (script.toString("utf8").trimStart().startsWith("<")) throw new Error("install.ps1 ressemble à une page HTML");
+  if (script.length !== source.size || sha256(script) !== source.sha256) throw new Error("The installer does not match the digest of the release");
+  if (script.toString("utf8").trimStart().startsWith("<")) throw new Error("install.ps1 looks like an HTML page");
 }
 
 export async function syncInstaller(destination, request = fetch) {
   const source = await releaseMetadata(undefined, request);
   const response = await request(source.url, { signal: AbortSignal.timeout(30_000) });
-  if (!response.ok) throw new Error(`Installateur inaccessible : HTTP ${response.status}`);
+  if (!response.ok) throw new Error(`Installer unreachable: HTTP ${response.status}`);
   const script = Buffer.from(await response.arrayBuffer());
   verifyInstaller(script, source);
   await mkdir(destination, { recursive: true });
@@ -42,15 +42,15 @@ export async function syncInstaller(destination, request = fetch) {
   await writeFile(join(destination, `${INSTALLER.source}.tmp`), JSON.stringify(source, null, 2) + "\n");
   await rename(join(destination, `${INSTALLER.name}.tmp`), join(destination, INSTALLER.name));
   await rename(join(destination, `${INSTALLER.source}.tmp`), join(destination, INSTALLER.source));
-  console.log(`${INSTALLER.name} Stable ${source.tag} : SHA-256 ${source.sha256} vérifié.`);
+  console.log(`${INSTALLER.name} Stable ${source.tag}: SHA-256 ${source.sha256} verified.`);
 }
 
 export async function verifyServedInstaller(scriptPath, sourcePath, request = fetch) {
   const source = JSON.parse(await readFile(sourcePath, "utf8"));
   const canonical = await releaseMetadata(source.tag, request, source.url?.split("/").pop());
-  for (const key of Object.keys(canonical)) if (source[key] !== canonical[key]) throw new Error(`Provenance différente de la release : ${key}`);
+  for (const key of Object.keys(canonical)) if (source[key] !== canonical[key]) throw new Error(`Provenance differs from the release: ${key}`);
   verifyInstaller(await readFile(scriptPath), canonical);
-  console.log(`Installateur servi conforme à la release ${canonical.tag}.`);
+  console.log(`Served installer matches the release ${canonical.tag}.`);
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
@@ -61,7 +61,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     if (error.message?.includes("HTTP 403")) {
       const { existsSync } = await import("node:fs");
       if (existsSync(join(resolve("public"), INSTALLER.name)) && existsSync(join(resolve("public"), INSTALLER.source))) {
-        console.warn("::warning::GitHub API rate-limited (HTTP 403) ; conservation de l'installateur existant dans public/");
+        console.warn("::warning::GitHub API rate-limited (HTTP 403); keeping the existing installer in public/");
         process.exit(0);
       }
     }

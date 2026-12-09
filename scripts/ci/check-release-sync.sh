@@ -21,7 +21,7 @@ check_channel() {
   local label="$1" tag="$2" suffix="$3" names name
   names="$(jq -r --arg t "$tag" '.[] | select(.tag_name == $t and (.draft | not)) | .assets[].name' <<<"$releases")"
   if [ -z "$names" ]; then
-    err "$label : aucune release publiée sous le tag $tag"
+    err "$label: no published release under the tag $tag"
     return
   fi
   local packages=()
@@ -32,23 +32,23 @@ check_channel() {
   case "$repos_live" in
     true)
       for name in "${packages[@]}"; do
-        grep -qxF "$name" <<<"$names" || err "$label ($tag) : paquet $name absent alors que PACKAGE_REPOS_LIVE est vrai"
+        grep -qxF "$name" <<<"$names" || err "$label ($tag): package $name missing while PACKAGE_REPOS_LIVE is true"
       done ;;
     false) ;;
-    *) err "PACKAGE_REPOS_LIVE introuvable dans src/features/home/release.ts" ;;
+    *) err "PACKAGE_REPOS_LIVE not found in src/features/home/release.ts" ;;
   esac
   for name in \
     "Bobine-Setup-${suffix}.exe" "Bobine-Setup-${suffix}-arm64.exe" \
     "bobine_${suffix}_amd64.deb" "bobine_${suffix}_arm64.deb" \
     "Bobine-${suffix}.dmg" "Bobine-Intel-${suffix}.dmg" "Bobine-${suffix}.apk" "Bobine-TV-${suffix}.apk"; do
-    grep -qxF "$name" <<<"$names" || err "$label ($tag) : fichier $name absent"
+    grep -qxF "$name" <<<"$names" || err "$label ($tag): file $name missing"
   done
-  echo "$label ($tag) : fichiers attendus présents"
+  echo "$label ($tag): expected files present"
 }
 
 stable_tag="$(jq -r '[.[] | select(.prerelease == false and .draft == false)][0].tag_name // empty' <<<"$releases")"
 if [ -z "$stable_tag" ]; then
-  err "Stable : aucune release stable publiée"
+  err "Stable: no published stable release"
 else
   check_channel "Stable" "$stable_tag" "${stable_tag#V}"
   tagged_version=$(api "contents/VERSION?ref=$stable_tag" | jq -r '.content' | base64 --decode | tr -d '[:space:]')
@@ -57,13 +57,13 @@ else
     --arg developmentVersion "$source_version" \
     '{stableTag: $stableTag, taggedVersion: $taggedVersion, developmentVersion: $developmentVersion}' \
     | node scripts/ci/release-version-policy.mjs || fail=1
-  echo "Stable publiée : $stable_tag ; VERSION au tag : $tagged_version ; développement : $source_version"
+  echo "Published Stable: $stable_tag; VERSION at the tag: $tagged_version; development: $source_version"
   fallback="$(sed -n 's/^  tag: "\(V[0-9.]*\)",$/\1/p' scripts/build/fetch-release.mjs | head -n1)"
   if [ "$fallback" != "$stable_tag" ]; then
-    echo "::warning::liens de repli du site (scripts/build/fetch-release.mjs) sur $fallback alors que la Stable publiée est $stable_tag"
+    echo "::warning::fallback links of the site (scripts/build/fetch-release.mjs) on $fallback while the published Stable is $stable_tag"
   fi
 fi
-check_channel "Bêta" beta beta
+check_channel "Beta" beta beta
 check_channel "Canary" canary canary
 
 exit "$fail"

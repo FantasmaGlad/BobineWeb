@@ -14,7 +14,7 @@ function fixture(overrides = {}) {
 const metadata = (release = fixture(), asset = body) => async (url) => url.startsWith("https://api.github.com/") ? Response.json(release) : new Response(asset);
 const directory = () => mkdtemp(join(tmpdir(), "bobine-install-test-"));
 
-test("synchroniser puis vérifier les octets réellement servis", async () => {
+test("sync then verify the bytes actually served", async () => {
   const dir = await directory();
   try {
     const calls = [];
@@ -29,16 +29,16 @@ test("synchroniser puis vérifier les octets réellement servis", async () => {
 });
 
 for (const [name, release] of [
-  ["prérelease", fixture({ prerelease: true })],
-  ["brouillon", fixture({ draft: true })],
-  ["asset absent", fixture({ assets: [] })],
-  ["digest absent", fixture({ assets: [{ ...fixture().assets[0], digest: null }] })],
-  ["URL étrangère", fixture({ assets: [{ ...fixture().assets[0], browser_download_url: "https://example.org/install.ps1" }] })],
-]) test(`refuser une source non canonique : ${name}`, async () => {
+  ["prerelease", fixture({ prerelease: true })],
+  ["draft", fixture({ draft: true })],
+  ["missing asset", fixture({ assets: [] })],
+  ["missing digest", fixture({ assets: [{ ...fixture().assets[0], digest: null }] })],
+  ["foreign URL", fixture({ assets: [{ ...fixture().assets[0], browser_download_url: "https://example.org/install.ps1" }] })],
+]) test(`refuse a non-canonical source: ${name}`, async () => {
   await assert.rejects(releaseMetadata(undefined, metadata(release)));
 });
 
-test("un téléchargement corrompu ne remplace pas l’installateur existant", async () => {
+test("a corrupted download does not replace the existing installer", async () => {
   const dir = await directory();
   try {
     await writeFile(join(dir, "install.ps1"), "previous");
@@ -47,7 +47,7 @@ test("un téléchargement corrompu ne remplace pas l’installateur existant", a
   } finally { await rm(dir, { recursive: true, force: true }); }
 });
 
-test("refuser une provenance qui usurpe le digest de la release", async () => {
+test("refuse a provenance that spoofs the digest of the release", async () => {
   const dir = await directory();
   try {
     await syncInstaller(dir, metadata());
@@ -58,7 +58,7 @@ test("refuser une provenance qui usurpe le digest de la release", async () => {
   } finally { await rm(dir, { recursive: true, force: true }); }
 });
 
-test("refuser une page HTML servie à la place de install.ps1", async () => {
+test("refuse an HTML page served in place of install.ps1", async () => {
   const html = Buffer.from("<html>erreur</html>");
   const release = fixture({ assets: [{ ...fixture().assets[0], size: html.length, digest: "sha256:" + createHash("sha256").update(html).digest("hex") }] });
   const dir = await directory();

@@ -27,7 +27,6 @@ export function otherLocale(locale: Locale): Locale {
 export function matchRoute(pathname: string): MatchedRoute | null {
   const clean = pathname.replace(/\/+$/, "") || "/";
   if (clean === "/") return { locale: "fr", page: "home" };
-  if (clean === "/en/commandes") return { locale: "en", page: "commands" };
   for (const page of Object.keys(PATHS) as PageId[]) {
     if (PATHS[page].fr === clean) return { locale: "fr", page };
     if (PATHS[page].en === clean) return { locale: "en", page };

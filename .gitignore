@@ -8,6 +8,7 @@
 /dist
 /dist-ssr
 /src/features/home/release.generated.json
+/src/content/reference/
 *.tsbuildinfo
 next-env.d.ts.tsbuildinfo
 .turbo/

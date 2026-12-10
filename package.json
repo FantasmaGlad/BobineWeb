@@ -14,8 +14,8 @@
     "node": ">=22"
   },
   "scripts": {
-    "dev": "node scripts/build/fetch-release.mjs --sample && vite",
-    "build": "node scripts/ci/sync-install.mjs && node scripts/build/fetch-release.mjs && vite build && vite build --ssr src/app/prerender.tsx --outDir dist-ssr && node scripts/build/prerender.mjs",
+    "dev": "node scripts/build/fetch-release.mjs --sample && node scripts/build/fetch-reference.mjs && vite",
+    "build": "node scripts/ci/sync-install.mjs && node scripts/build/fetch-release.mjs && node scripts/build/fetch-reference.mjs && vite build && vite build --ssr src/app/prerender.tsx --outDir dist-ssr && node scripts/build/prerender.mjs",
     "preview": "vite preview",
     "lint": "biome check",
     "test": "node --test scripts/ci/*.test.mjs"

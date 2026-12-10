@@ -25,20 +25,13 @@ jobs:
     permissions:
       contents: read
 
-  deploy-web:
-    name: Deploy the site
+  build-web:
+    name: Build the site
     needs: verify
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
       contents: read
-      pages: write
-      id-token: write
-      deployments: write
-      actions: write
-    environment:
-      name: github-pages
-      url: https://bobine.fit
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -59,6 +52,21 @@ jobs:
           path: ${{ runner.temp }}/artifact.tar
           retention-days: 1
           if-no-files-found: error
+
+  deploy-web:
+    name: Deploy the site
+    needs: build-web
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      pages: write
+      id-token: write
+      deployments: write
+      actions: write
+    environment:
+      name: github-pages
+      url: https://bobine.fit
+    steps:
       - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
       - name: Keep only the active deployment and drop the site artifact
         continue-on-error: true

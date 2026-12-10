@@ -1,0 +1,32 @@
+name: Site error or defect
+description: Wrong or outdated information, broken link, accessibility problem, display defect.
+labels: ["site"]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: Full address, with the language (/fr or /en).
+      placeholder: https://bobine.fit/en/...
+    validations:
+      required: true
+  - type: textarea
+    id: constat
+    attributes:
+      label: What you observe
+      description: The expected result and the observed result. For wrong information, give the source that contradicts it.
+    validations:
+      required: true
+  - type: textarea
+    id: etapes
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: false
+  - type: input
+    id: environnement
+    attributes:
+      label: Browser, version and device
+      placeholder: Firefox 150, Linux, 1920x1080 screen
+    validations:
+      required: false

@@ -18,7 +18,8 @@ node scripts/ci/sync-install.mjs --verify-served public/install.ps1 public/insta
 releases="$(api "releases?per_page=100")"
 
 check_channel() {
-  local label="$1" tag="$2" suffix="$3" names name
+  local label="$1" tag="$2" suffix="$3" names name before="$fail"
+  fail=0
   names="$(jq -r --arg t "$tag" '.[] | select(.tag_name == $t and (.draft | not)) | .assets[].name' <<<"$releases")"
   if [ -z "$names" ]; then
     err "$label: no published release under the tag $tag"
@@ -43,7 +44,10 @@ check_channel() {
     "Bobine-${suffix}.dmg" "Bobine-Intel-${suffix}.dmg" "Bobine-${suffix}.apk" "Bobine-TV-${suffix}.apk"; do
     grep -qxF "$name" <<<"$names" || err "$label ($tag): file $name missing"
   done
-  echo "$label ($tag): expected files present"
+  if [ "$fail" -eq 0 ]; then
+    echo "$label ($tag): expected files present"
+  fi
+  fail=$((fail | before))
 }
 
 stable_tag="$(jq -r '[.[] | select(.prerelease == false and .draft == false)][0].tag_name // empty' <<<"$releases")"

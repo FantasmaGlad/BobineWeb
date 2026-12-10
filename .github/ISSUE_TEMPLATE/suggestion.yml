@@ -1,17 +1,17 @@
 name: Suggestion
-description: Une idée pour le contenu, le design ou la structure du site.
+description: An idea for the content, the design or the structure of the site.
 labels: ["suggestion"]
 body:
   - type: textarea
     id: idee
     attributes:
-      label: Votre idée
-      description: Ce qui manque ou pourrait être mieux, et pour qui.
+      label: Your idea
+      description: What is missing or could be better, and for whom.
     validations:
       required: true
   - type: textarea
     id: alternatives
     attributes:
-      label: Alternatives envisagées
+      label: Alternatives considered
     validations:
       required: false

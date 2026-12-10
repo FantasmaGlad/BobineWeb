@@ -82,7 +82,9 @@ jobs:
           cache: npm
       - run: npm ci
       - name: TypeScript
-        run: node scripts/build/fetch-release.mjs --sample && npx tsc --noEmit
+        run: node scripts/build/fetch-release.mjs --sample && node scripts/build/fetch-reference.mjs && npx tsc --noEmit
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - name: Lint
         run: npm run lint
       - name: Unit tests
@@ -91,15 +93,6 @@ jobs:
         run: node scripts/ci/check-contrast.mjs
       - name: Brand icons
         run: node scripts/ci/check-assets.mjs
-      - name: Parity of the reference with the application
-        env:
-          BOBINE_SOURCE_DIR: ${{ runner.temp }}/bobine-sources
-        run: |
-          REPO=https://github.com/FantasmaGlad/Bobine.git
-          TAG=$(git ls-remote --tags --refs --sort=-v:refname "$REPO" 'V[0-9]*' | head -n 1 | sed 's#.*refs/tags/##')
-          test -n "$TAG"
-          git clone --depth 1 --branch "$TAG" "$REPO" "$BOBINE_SOURCE_DIR"
-          node scripts/ci/check-app-parity.mjs "$BOBINE_SOURCE_DIR"
       - name: Static build
         run: npm run build
         env:

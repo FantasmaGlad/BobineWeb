@@ -6,7 +6,7 @@
       "scripts/build/**",
       "scripts/ci/check-contrast.mjs",
       "scripts/ci/check-assets.mjs",
-      "scripts/ci/check-app-parity.mjs",
+      "scripts/ci/fetch-reference.test.mjs",
       "scripts/ci/counts.test.mjs",
       "vite.config.ts",
       "!src/content",

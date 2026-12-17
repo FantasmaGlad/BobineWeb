@@ -27,7 +27,7 @@ jobs:
   build-web:
     name: Build the site
     needs: verify
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     permissions:
       contents: read
@@ -55,7 +55,7 @@ jobs:
   deploy-web:
     name: Deploy the site
     needs: build-web
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     permissions:
       pages: write # publish the site with actions/deploy-pages
@@ -85,7 +85,7 @@ jobs:
   smoke-web:
     name: Checks of the published site
     needs: deploy-web
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
       contents: read
@@ -102,7 +102,7 @@ jobs:
   indexnow:
     name: Report the pages to search engines (IndexNow)
     needs: smoke-web
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     continue-on-error: true
     permissions:

@@ -14,7 +14,7 @@ concurrency:
 jobs:
   sync:
     name: Check the site against the Bobine releases
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
       contents: read

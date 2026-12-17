@@ -23,6 +23,7 @@ jobs:
     uses: ./.github/workflows/ci.yml # zizmor: ignore[self-repository] actionlint 1.7.12 rejects uses: $/ (rhysd/actionlint#711)
     permissions:
       contents: read
+      security-events: write # upload the CodeQL results of main
 
   build-web:
     name: Build the site

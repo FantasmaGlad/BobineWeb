@@ -4,20 +4,23 @@ on:
   pull_request:
   workflow_call:
 
-permissions:
-  contents: read
+permissions: {}
 
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  changes:
+  scope:
     name: Scope
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
+    permissions:
+      contents: read
     outputs:
       code: ${{ steps.scope.outputs.code }}
+      workflows: ${{ steps.scope.outputs.workflows }}
+      review: ${{ steps.scope.outputs.review }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -27,19 +30,24 @@ jobs:
         env:
           BASE: ${{ github.event.pull_request.base.sha }}
         run: |
-          set -eu
-          if [ "${GITHUB_EVENT_NAME}" != "pull_request" ] || [ -z "${BASE:-}" ]; then
-            echo "code=true" >> "$GITHUB_OUTPUT"
-          elif git diff --name-only "$BASE" HEAD | grep -qvE '(\.md$|^docs/|^LICENSE$)'; then
-            echo "code=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "code=false" >> "$GITHUB_OUTPUT"
+          set -euo pipefail
+          if [ "${GITHUB_EVENT_NAME}" != "pull_request" ]; then
+            printf 'code=true\nworkflows=true\nreview=false\n' >> "$GITHUB_OUTPUT"
+            exit 0
           fi
+          changed=$(git diff --name-only "$BASE" HEAD)
+          code=false
+          workflows=false
+          if grep -qvE '(\.md$|^docs/|^LICENSE$)' <<< "$changed"; then code=true; fi
+          if grep -q '^\.github/' <<< "$changed"; then workflows=true; fi
+          printf 'code=%s\nworkflows=%s\nreview=true\n' "$code" "$workflows" >> "$GITHUB_OUTPUT"
 
   policy:
     name: Repository policy
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -68,10 +76,12 @@ jobs:
 
   web:
     name: Site (types, lint, build)
-    needs: [changes]
-    if: needs.changes.outputs.code == 'true'
-    runs-on: ubuntu-latest
+    needs: [scope]
+    if: needs.scope.outputs.code == 'true'
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -107,10 +117,46 @@ jobs:
           node -e 'import { readFileSync } from "node:fs"; import { countsErrors } from "./src/features/home/countsSchema.mjs"; const e = countsErrors(JSON.parse(readFileSync("dist/api/downloads.json", "utf8"))); if (e.length) { console.error(e.join("; ")); process.exit(1); }'
           node scripts/ci/check-llms.mjs dist
 
+  npm-audit:
+    name: Production dependency audit (npm)
+    needs: [scope]
+    if: needs.scope.outputs.code == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+      - name: Known vulnerabilities in the shipped packages
+        run: npm audit --omit=dev
+
+  dependency-review:
+    name: Dependency review
+    needs: [scope]
+    if: needs.scope.outputs.review == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
+        with:
+          fail-on-severity: low
+          show-openssf-scorecard: false
+
   workflow-checks:
     name: Workflow checks (actionlint, zizmor)
+    needs: [scope]
+    if: needs.scope.outputs.workflows == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -122,22 +168,70 @@ jobs:
       - name: zizmor
         env:
           GH_TOKEN: ${{ github.token }}
-        run: zizmor --format plain .
+        run: zizmor --persona auditor --format plain .
+
+  codeql:
+    name: CodeQL (${{ matrix.language }})
+    needs: [scope]
+    if: needs.scope.outputs.code == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      security-events: write # upload the CodeQL results
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [actions, javascript-typescript]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: none
+          queries: security-and-quality
+      - uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          category: /language:${{ matrix.language }}
 
   ci-ok:
     name: ci-ok
     if: always()
-    needs: [changes, policy, web, workflow-checks]
-    runs-on: ubuntu-latest
+    needs: [scope, policy, web, npm-audit, dependency-review, workflow-checks, codeql]
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
+    permissions: {}
     steps:
-      - name: Every check is green
+      - name: Every applicable check is green
         env:
-          results: ${{ join(needs.*.result, ' ') }}
-          code: ${{ needs.changes.outputs.code }}
+          SCOPE: ${{ needs.scope.result }}
+          POLICY: ${{ needs.policy.result }}
+          WEB: ${{ needs.web.result }}
+          AUDIT: ${{ needs.npm-audit.result }}
+          REVIEW: ${{ needs.dependency-review.result }}
+          WORKFLOWS: ${{ needs.workflow-checks.result }}
+          CODEQL: ${{ needs.codeql.result }}
+          CODE_SCOPE: ${{ needs.scope.outputs.code }}
+          WORKFLOWS_SCOPE: ${{ needs.scope.outputs.workflows }}
+          REVIEW_SCOPE: ${{ needs.scope.outputs.review }}
         run: |
           set -eu
-          echo "results: $results (code: $code)"
-          for r in $results; do
-            [ "$r" = "success" ] || { [ "$code" = false ] && [ "$r" = skipped ]; } || { echo "::error::a check failed or was skipped ($r)"; exit 1; }
-          done
+          fail=0
+          check() {
+            if [ "$2" = success ] || { [ "$2" = skipped ] && [ "$3" = false ]; }; then
+              echo "$1: $2"
+            else
+              echo "::error::$1: $2"
+              fail=1
+            fi
+          }
+          check scope "$SCOPE" true
+          check policy "$POLICY" true
+          check web "$WEB" "$CODE_SCOPE"
+          check npm-audit "$AUDIT" "$CODE_SCOPE"
+          check dependency-review "$REVIEW" "$REVIEW_SCOPE"
+          check workflow-checks "$WORKFLOWS" "$WORKFLOWS_SCOPE"
+          check codeql "$CODEQL" "$CODE_SCOPE"
+          exit "$fail"

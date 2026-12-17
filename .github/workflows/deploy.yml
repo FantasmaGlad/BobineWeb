@@ -11,8 +11,7 @@ on:
     - cron: "17 4 * * *"
   workflow_dispatch:
 
-permissions:
-  contents: read
+permissions: {}
 
 concurrency:
   group: deploiement
@@ -24,11 +23,12 @@ jobs:
     uses: ./.github/workflows/ci.yml # zizmor: ignore[self-repository] actionlint 1.7.12 rejects uses: $/ (rhysd/actionlint#711)
     permissions:
       contents: read
+      security-events: write # upload the CodeQL results of main
 
   build-web:
     name: Build the site
     needs: verify
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     permissions:
       contents: read
@@ -56,13 +56,13 @@ jobs:
   deploy-web:
     name: Deploy the site
     needs: build-web
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     permissions:
-      pages: write
-      id-token: write
-      deployments: write
-      actions: write
+      pages: write # publish the site with actions/deploy-pages
+      id-token: write # OIDC token required by actions/deploy-pages
+      deployments: write # delete the previous deployments
+      actions: write # delete the site artifact of this run
     environment:
       name: github-pages
       url: https://bobine.fit
@@ -86,8 +86,10 @@ jobs:
   smoke-web:
     name: Checks of the published site
     needs: deploy-web
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -101,9 +103,11 @@ jobs:
   indexnow:
     name: Report the pages to search engines (IndexNow)
     needs: smoke-web
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     continue-on-error: true
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

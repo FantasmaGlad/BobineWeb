@@ -4,8 +4,7 @@ on:
   pull_request:
     types: [closed]
 
-permissions:
-  contents: read
+permissions: {}
 
 concurrency:
   group: pr-caches-${{ github.event.pull_request.number }}
@@ -18,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
-      actions: write
+      actions: write # delete the caches of the closed pull request
     steps:
       - name: Delete the caches of refs/pull/N/merge
         env:

@@ -40,7 +40,7 @@ check_downloads_api() {
 check_headers() {
   local h name
   h=$(get /fr -sSI --max-time 30)
-  for name in strict-transport-security x-content-type-options referrer-policy x-frame-options; do
+  for name in strict-transport-security content-security-policy x-content-type-options referrer-policy x-frame-options; do
     grep -qi "^$name:" <<< "$h" || { echo "missing header: $name"; return 1; }
   done
 }

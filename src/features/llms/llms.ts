@@ -43,7 +43,7 @@ const TEXT = {
   },
   cli: { en: "The bobine command", fr: "La commande bobine" },
   cliNote: {
-    en: "Help strings are in French, as printed by `bobine --help`. Add `--json` for structured output.",
+    en: "Help strings as printed by `bobine --help`. Add `--json` for structured output.",
     fr: "Textes d'aide tels qu'affichés par `bobine --help`. Ajouter `--json` pour une sortie structurée.",
   },
   options: { en: "Common options", fr: "Options communes" },

@@ -13,7 +13,7 @@ export function CommandsPage({ locale }: { locale: Locale }) {
       <h1>{isEn ? "The bobine command" : "Commande bobine"}</h1>
       <p className="lead">
         {isEn
-          ? "Commands, arguments and exit codes exported from bobine --help (help strings in French). Pass --json for machine output."
+          ? "Commands, arguments and exit codes exported from bobine --help. Pass --json for machine output."
           : "Commandes, arguments et codes de sortie exportés depuis bobine --help. Ajouter --json pour une sortie structurée."}
       </p>
       <h2>{isEn ? "Common options" : "Options communes"}</h2>

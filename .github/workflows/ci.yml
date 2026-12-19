@@ -89,7 +89,7 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
-          cache: npm
+          cache: ${{ github.event_name == 'pull_request' && 'npm' || '' }}
       - run: npm ci
       - name: TypeScript
         run: node scripts/build/fetch-release.mjs --sample && node scripts/build/fetch-reference.mjs && npx tsc --noEmit
@@ -116,6 +116,16 @@ jobs:
           done
           node -e 'import { readFileSync } from "node:fs"; import { countsErrors } from "./src/features/home/countsSchema.mjs"; const e = countsErrors(JSON.parse(readFileSync("dist/api/downloads.json", "utf8"))); if (e.length) { console.error(e.join("; ")); process.exit(1); }'
           node scripts/ci/check-llms.mjs dist
+      - name: Archive of the verified site
+        if: github.event_name != 'pull_request'
+        run: tar --dereference --hard-dereference --directory dist -cf "$RUNNER_TEMP/artifact.tar" .
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: github.event_name != 'pull_request'
+        with:
+          name: github-pages
+          path: ${{ runner.temp }}/artifact.tar
+          retention-days: 1
+          if-no-files-found: error
 
   npm-audit:
     name: Production dependency audit (npm)

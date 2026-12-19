@@ -27,7 +27,7 @@
 
 Consultation seule, tous droits réservés : [LICENSE](../../LICENSE), [NOTICE.md](../NOTICE.md).
 
-Signaler une vulnérabilité : [SECURITY.md](SECURITY.md). Contribuer : [CONTRIBUTING.md](CONTRIBUTING.md).
+Signaler une vulnérabilité : [SECURITY.md](../SECURITY.md). Contribuer : [CONTRIBUTING.md](../CONTRIBUTING.md).
 
 ## Sites liés
 

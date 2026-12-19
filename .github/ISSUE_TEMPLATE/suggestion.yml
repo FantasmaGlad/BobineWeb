@@ -3,7 +3,7 @@ description: An idea for the content, the design or the structure of the site.
 labels: ["suggestion"]
 body:
   - type: textarea
-    id: idee
+    id: idea
     attributes:
       label: Your idea
       description: What is missing or could be better, and for whom.

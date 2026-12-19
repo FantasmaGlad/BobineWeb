@@ -11,20 +11,20 @@ body:
     validations:
       required: true
   - type: textarea
-    id: constat
+    id: observed
     attributes:
       label: What you observe
       description: The expected result and the observed result. For wrong information, give the source that contradicts it.
     validations:
       required: true
   - type: textarea
-    id: etapes
+    id: steps
     attributes:
       label: Steps to reproduce
     validations:
       required: false
   - type: input
-    id: environnement
+    id: environment
     attributes:
       label: Browser, version and device
       placeholder: Firefox 150, Linux, 1920x1080 screen

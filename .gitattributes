@@ -2,9 +2,7 @@
 
 public/.well-known/** -text
 
-*.mp4 binary
 *.webp binary
 *.png binary
-*.jpg binary
 *.ico binary
 package-lock.json -diff

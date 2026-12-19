@@ -1,74 +1,31 @@
 {
-  "os.linux": {
-    "name": "Linux",
-    "src": "/images/icons/os/linux.svg",
-    "tone": "ink",
-    "color": "#FCC624",
-    "render": "image",
-    "halo": true
-  },
   "os.windows": {
     "name": "Windows",
-    "src": "/images/icons/os/windows.svg",
-    "color": "#0078D4",
-    "render": "image"
+    "src": "/images/icons/os/windows.svg"
   },
   "os.macos": {
     "name": "macOS",
-    "src": "/images/icons/os/apple.svg",
-    "tone": "ink",
-    "color": "#000000"
+    "src": "/images/icons/os/apple.svg"
   },
   "os.android": {
     "name": "Android",
     "src": "/images/icons/os/android.svg",
-    "tone": "ink",
-    "color": "#3DDC84",
-    "render": "image",
-    "halo": true,
     "maxBytes": 20480
   },
   "os.androidtv": {
     "name": "Android TV",
-    "src": "/images/icons/os/androidtv.svg",
-    "tone": "ink",
-    "color": "#3DDC84",
-    "render": "image",
-    "halo": true
+    "src": "/images/icons/os/androidtv.svg"
   },
   "distro.arch": {
     "name": "Arch Linux",
-    "src": "/images/icons/distros/arch.svg",
-    "tone": "ink",
-    "color": "#1793D1",
-    "render": "image"
-  },
-  "distro.ubuntu": {
-    "name": "Ubuntu",
-    "src": "/images/icons/distros/ubuntu.svg",
-    "tone": "ink",
-    "color": "#E95420",
-    "render": "image"
+    "src": "/images/icons/distros/arch.svg"
   },
   "distro.debian": {
     "name": "Debian",
-    "src": "/images/icons/distros/debian.svg",
-    "tone": "ink",
-    "color": "#A81D33",
-    "render": "image",
-    "halo": true
+    "src": "/images/icons/distros/debian.svg"
   },
   "distro.fedora": {
     "name": "Fedora",
-    "src": "/images/icons/distros/fedora.svg",
-    "tone": "ink",
-    "color": "#51A2DA",
-    "render": "image"
-  },
-  "app.github": {
-    "name": "GitHub",
-    "src": "/images/icons/apps/github.svg",
-    "tone": "ink",
-    "color": "#181717"
+    "src": "/images/icons/distros/fedora.svg"
   }
 }

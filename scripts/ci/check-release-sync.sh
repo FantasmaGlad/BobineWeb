@@ -4,7 +4,6 @@ cd "$(git rev-parse --show-toplevel)"
 
 REPO="FantasmaGlad/Bobine"
 fail=0
-repos_live="$(sed -n 's/^export const PACKAGE_REPOS_LIVE = \(true\|false\);$/\1/p' src/features/home/release.ts)"
 err() { echo "::error::$*"; fail=1; }
 
 api() {
@@ -30,14 +29,9 @@ check_channel() {
     V*) packages=("bobine-${suffix}-1.x86_64.rpm" "bobine-${suffix}-1.aarch64.rpm" "bobine-${suffix}-1-x86_64.pkg.tar.zst" "bobine-${suffix}-1-aarch64.pkg.tar.zst") ;;
     *) packages=("bobine-${suffix}.x86_64.rpm" "bobine-${suffix}.aarch64.rpm" "bobine-${suffix}-x86_64.pkg.tar.zst" "bobine-${suffix}-aarch64.pkg.tar.zst") ;;
   esac
-  case "$repos_live" in
-    true)
-      for name in "${packages[@]}"; do
-        grep -qxF "$name" <<<"$names" || err "$label ($tag): package $name missing while PACKAGE_REPOS_LIVE is true"
-      done ;;
-    false) ;;
-    *) err "PACKAGE_REPOS_LIVE not found in src/features/home/release.ts" ;;
-  esac
+  for name in "${packages[@]}"; do
+    grep -qxF "$name" <<<"$names" || err "$label ($tag): package $name missing"
+  done
   for name in \
     "Bobine-Setup-${suffix}.exe" "Bobine-Setup-${suffix}-arm64.exe" \
     "bobine_${suffix}_amd64.deb" "bobine_${suffix}_arm64.deb" \

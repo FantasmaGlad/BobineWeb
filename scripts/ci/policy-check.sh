@@ -48,7 +48,6 @@ fi
 if [ "$fail" -ne 0 ]; then
   exit 1
 fi
-node scripts/ci/check-images.mjs
 node scripts/ci/check-csaf.mjs
 node scripts/ci/check-dependency-versions.mjs
 echo "Repository policy respected."

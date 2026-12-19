@@ -1,3 +1,4 @@
+import icons from "../../lib/assets.json";
 import { type ReleaseInfo, SITE_DOWNLOAD_BASE } from "./release";
 
 type Localized = { fr: string; en: string };
@@ -19,7 +20,7 @@ export interface PlatformRow {
 interface PlatformSpec {
   id: string;
   label: string;
-  icon: string;
+  icon: keyof typeof icons;
   mono?: boolean;
   format: Localized;
   x64Format?: Localized;
@@ -35,7 +36,7 @@ const SPECS: readonly PlatformSpec[] = [
   {
     id: "windows",
     label: "Windows 10+",
-    icon: "/images/icons/os/windows.svg",
+    icon: "os.windows",
     format: INSTALLER,
     x64: (v) => `Bobine-Setup-${v}.exe`,
     arm: (v) => `Bobine-Setup-${v}-arm64.exe`,
@@ -43,7 +44,7 @@ const SPECS: readonly PlatformSpec[] = [
   {
     id: "macos",
     label: "macOS 11+",
-    icon: "/images/icons/os/apple.svg",
+    icon: "os.macos",
     mono: true,
     format: same("Apple Silicon"),
     x64Format: same("Intel"),
@@ -53,7 +54,7 @@ const SPECS: readonly PlatformSpec[] = [
   {
     id: "debian",
     label: "Debian 13+, Ubuntu 24.04+",
-    icon: "/images/icons/distros/debian.svg",
+    icon: "distro.debian",
     format: same(".deb"),
     x64: (v) => `bobine_${v}_amd64.deb`,
     arm: (v) => `bobine_${v}_arm64.deb`,
@@ -61,7 +62,7 @@ const SPECS: readonly PlatformSpec[] = [
   {
     id: "fedora",
     label: "Fedora 39+, RHEL 10+",
-    icon: "/images/icons/distros/fedora.svg",
+    icon: "distro.fedora",
     format: same(".rpm"),
     x64: (v) => `bobine-${v}-1.x86_64.rpm`,
     arm: (v) => `bobine-${v}-1.aarch64.rpm`,
@@ -69,7 +70,7 @@ const SPECS: readonly PlatformSpec[] = [
   {
     id: "arch",
     label: "Arch Linux",
-    icon: "/images/icons/distros/arch.svg",
+    icon: "distro.arch",
     format: PACKAGE,
     x64: (v) => `bobine-${v}-1-x86_64.pkg.tar.zst`,
     arm: (v) => `bobine-${v}-1-aarch64.pkg.tar.zst`,
@@ -77,7 +78,7 @@ const SPECS: readonly PlatformSpec[] = [
   {
     id: "android",
     label: "Android 14+",
-    icon: "/images/icons/os/android.svg",
+    icon: "os.android",
     format: same("APK"),
     x64: (v) => `Bobine-${v}.apk`,
     arm: (v) => `Bobine-${v}.apk`,
@@ -85,7 +86,7 @@ const SPECS: readonly PlatformSpec[] = [
   {
     id: "androidtv",
     label: "Android TV 14+",
-    icon: "/images/icons/os/androidtv.svg",
+    icon: "os.androidtv",
     format: same("APK"),
     arm: (v) => `Bobine-TV-${v}.apk`,
   },
@@ -98,7 +99,7 @@ export function platformRows(release: ReleaseInfo): readonly PlatformRow[] {
   return SPECS.map((spec) => ({
     id: spec.id,
     label: spec.label,
-    icon: spec.icon,
+    icon: icons[spec.icon].src,
     mono: spec.mono,
     x64: link(spec.x64Format ?? spec.format, spec.x64),
     arm: link(spec.format, spec.arm),

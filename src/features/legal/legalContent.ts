@@ -4,7 +4,7 @@ import type { LegalCopy } from "./LegalDocument";
 export const LEGAL_COPY: Record<Locale, LegalCopy> = {
   fr: {
     title: "Mentions légales",
-    updated: "Dernière mise à jour : 29 novembre 2026",
+    updated: "Dernière mise à jour : 19 décembre 2026",
     sections: [
       {
         heading: "1. Éditeur et direction de publication",
@@ -12,7 +12,7 @@ export const LEGAL_COPY: Record<Locale, LegalCopy> = {
       },
       {
         heading: "2. Hébergement et infrastructure",
-        body: "Les sites bobine.fit, packages.bobine.fit et security.bobine.fit sont hébergés par GitHub Pages (GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis). Le trafic transite par Cloudflare, Inc. (101 Townsend St, San Francisco, CA 94107, États-Unis).",
+        body: "Les sites bobine.fit, docs.bobine.fit, packages.bobine.fit et security.bobine.fit sont hébergés par GitHub Pages (GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis). Le trafic transite par Cloudflare, Inc. (101 Townsend St, San Francisco, CA 94107, États-Unis).",
       },
       {
         heading: "3. Licence et propriété intellectuelle",
@@ -26,7 +26,7 @@ export const LEGAL_COPY: Record<Locale, LegalCopy> = {
   },
   en: {
     title: "Legal notice",
-    updated: "Last updated: 29 November 2026",
+    updated: "Last updated: 19 December 2026",
     sections: [
       {
         heading: "1. Publisher",
@@ -34,7 +34,7 @@ export const LEGAL_COPY: Record<Locale, LegalCopy> = {
       },
       {
         heading: "2. Hosting and infrastructure",
-        body: "bobine.fit, packages.bobine.fit and security.bobine.fit are hosted on GitHub Pages (GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA). Traffic passes through Cloudflare, Inc. (101 Townsend St, San Francisco, CA 94107, USA).",
+        body: "bobine.fit, docs.bobine.fit, packages.bobine.fit and security.bobine.fit are hosted on GitHub Pages (GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA). Traffic passes through Cloudflare, Inc. (101 Townsend St, San Francisco, CA 94107, USA).",
       },
       {
         heading: "3. License and intellectual property",

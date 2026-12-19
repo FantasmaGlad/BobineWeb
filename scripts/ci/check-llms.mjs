@@ -40,13 +40,18 @@ function coverageErrors(text) {
 function downloadErrors(text, home) {
   const links = [...read(home).matchAll(/href="(https:\/\/packages\.bobine\.fit\/dl\/[^"]+)"/g)];
   if (links.length === 0) return [`no download link in ${home}`];
-  return links.filter(([, href]) => !text.includes(`(${href})`)).map(([, href]) => `missing link: ${href}`);
+  return links
+    .filter(([, href]) => !text.includes(`(${href})`))
+    .map(([, href]) => `missing link: ${href}`);
 }
 
 function linkErrors(text) {
   const errors = [];
   for (const [url] of text.matchAll(/https:\/\/bobine\.fit[^\s)`]*/g)) {
-    const [path, hash] = url.replace(/[.,;:]+$/, "").slice(SITE_URL.length).split("#");
+    const [path, hash] = url
+      .replace(/[.,;:]+$/, "")
+      .slice(SITE_URL.length)
+      .split("#");
     const clean = path.replace(/\/$/, "");
     const file = /\.[a-z0-9]+$/.test(clean) ? clean : `${clean}/index.html`;
     if (!existsSync(join(DIST, file))) {

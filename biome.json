@@ -3,11 +3,7 @@
   "files": {
     "includes": [
       "src/**",
-      "scripts/build/**",
-      "scripts/ci/check-contrast.mjs",
-      "scripts/ci/check-assets.mjs",
-      "scripts/ci/fetch-reference.test.mjs",
-      "scripts/ci/counts.test.mjs",
+      "scripts/**",
       "vite.config.ts",
       "!src/content",
       "!src/features/home/release.generated.json"

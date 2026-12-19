@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { mkdir, rm, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import {
   countsErrors,
   createInitialCounts,
@@ -15,15 +16,15 @@ const OUTPUT = resolve("src/features/home/release.generated.json");
 const API_COUNTS_PATH = resolve("public/api/downloads.json");
 const VERSION_PATH = resolve("public/version.txt");
 
-const FALLBACK = {
+const SAMPLE_RELEASE = {
   tag: "V7.0.0",
   version: "7.0.0",
   published: "2026-12-08",
   publishedAt: "2026-12-08T11:18:16Z",
 };
 
-async function fetchJsonBounded(url, headers = {}, timeoutMs = 15_000) {
-  const res = await fetch(url, { headers, signal: AbortSignal.timeout(timeoutMs) });
+async function fetchJsonBounded(url, headers = {}, timeoutMs = 15_000, request = fetch) {
+  const res = await request(url, { headers, signal: AbortSignal.timeout(timeoutMs) });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const text = await res.text();
   if (Buffer.byteLength(text, "utf8") > MAX_BYTES) {
@@ -32,18 +33,22 @@ async function fetchJsonBounded(url, headers = {}, timeoutMs = 15_000) {
   return JSON.parse(text);
 }
 
-async function fetchLatestStable() {
+export async function fetchLatestStable(request = fetch) {
   const headers = { Accept: "application/vnd.github+json" };
   if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
   const data = await fetchJsonBounded(
     `https://api.github.com/repos/${REPO}/releases/latest`,
     headers,
     20_000,
+    request,
   );
   if (data.draft || data.prerelease || !/^V\d+\.\d+\.\d+$/.test(data.tag_name ?? "")) {
     throw new Error(`unexpected release tag: ${data.tag_name}`);
   }
-  const publishedAt = data.published_at ?? FALLBACK.publishedAt;
+  const publishedAt = data.published_at;
+  if (!/^\d{4}-\d{2}-\d{2}T/.test(publishedAt ?? "")) {
+    throw new Error(`unexpected publication date: ${publishedAt}`);
+  }
   return {
     tag: data.tag_name,
     version: data.tag_name.replace(/^V/, ""),
@@ -76,14 +81,7 @@ async function writeCountsArtifact(counts) {
 
 async function main() {
   const isSample = process.argv.includes("--sample");
-  let release = FALLBACK;
-  if (!isSample) {
-    try {
-      release = await fetchLatestStable();
-    } catch (err) {
-      console.warn(`::warning::using fallback release ${FALLBACK.tag}: ${err.message}`);
-    }
-  }
+  const release = isSample ? SAMPLE_RELEASE : await fetchLatestStable();
   const counts = isSample ? createInitialCounts() : await fetchLedgerCounts();
   await writeCountsArtifact(counts);
   await writeFile(VERSION_PATH, `${release.version}\n`);
@@ -96,4 +94,11 @@ async function main() {
   console.log(`release: ${payload.tag} (${payload.version}), downloads=${payload.downloads}`);
 }
 
-await main();
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  try {
+    await main();
+  } catch (error) {
+    console.error(`Stable release unavailable: ${error.message}`);
+    process.exit(1);
+  }
+}

@@ -1,6 +1,14 @@
 import { PACKAGES_URL, REPOSITORY_URL, SECURITY_URL } from "../features/home/release";
 import { type Locale, type PageId, routePath } from "../routing/routes";
 
+const RELATED_REPOSITORIES = [
+  "BobineWeb",
+  "bobine-packages",
+  "homebrew-bobine",
+  "bobine-security",
+  "bobine-collaboration",
+] as const;
+
 export interface FooterItem {
   label: string;
   href: string;
@@ -37,9 +45,10 @@ export function footerColumns(locale: Locale): readonly FooterColumn[] {
       heading: isEn ? "Repositories" : "Dépôts",
       items: [
         { label: "Bobine", href: REPOSITORY_URL, github: true },
-        { label: "bobine-packages", href: "https://github.com/FantasmaGlad/bobine-packages" },
-        { label: "homebrew-bobine", href: "https://github.com/FantasmaGlad/homebrew-bobine" },
-        { label: "BobineWeb", href: "https://github.com/FantasmaGlad/BobineWeb" },
+        ...RELATED_REPOSITORIES.map((name) => ({
+          label: name,
+          href: `https://github.com/FantasmaGlad/${name}`,
+        })),
       ],
     },
     {

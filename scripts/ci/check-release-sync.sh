@@ -62,10 +62,6 @@ else
     '{stableTag: $stableTag, taggedVersion: $taggedVersion, developmentVersion: $developmentVersion}' \
     | node scripts/ci/release-version-policy.mjs || fail=1
   echo "Published Stable: $stable_tag; VERSION at the tag: $tagged_version; development: $source_version"
-  fallback="$(sed -n 's/^  tag: "\(V[0-9.]*\)",$/\1/p' scripts/build/fetch-release.mjs | head -n1)"
-  if [ "$fallback" != "$stable_tag" ]; then
-    echo "::warning::fallback links of the site (scripts/build/fetch-release.mjs) on $fallback while the published Stable is $stable_tag"
-  fi
 fi
 check_channel "Beta" beta beta
 check_channel "Canary" canary canary

@@ -12,9 +12,9 @@ Names and logos belong to their respective owners and are used for identificatio
 
 Icons in `public/images/icons/` are registered in `src/lib/assets.json` and checked by `scripts/ci/check-assets.mjs`.
 
-Vector marks from [simple-icons](https://github.com/simple-icons/simple-icons) (CC0): Android, Apple (macOS), Arch Linux, Debian, Fedora, Ubuntu, GitHub, GitLab.
+Vector marks from [simple-icons](https://github.com/simple-icons/simple-icons) (CC0): Android, Apple (macOS), Arch Linux, Debian, Fedora, GitLab.
 
-Official multicolor marks: Linux (Tux by [Garrett LeSage](https://github.com/garrett/Tux), after Larry Ewing and Simon Budig, GIMP attribution kept), Windows (Microsoft), Android TV (Google).
+Official multicolor marks: Windows (Microsoft), Android TV (Google).
 
 ## Bobine identity
 

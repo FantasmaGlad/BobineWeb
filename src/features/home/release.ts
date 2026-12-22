@@ -1,7 +1,7 @@
 import generated from "./release.generated.json";
 
 export const REPOSITORY_URL = "https://github.com/FantasmaGlad/Bobine";
-export const MIRROR_URL = "https://gitlab.com/FantasmaGlad/Bobine";
+export const MIRROR_URL = "https://gitea.com/FantasmaGlad/Bobine";
 export const PACKAGES_URL = "https://packages.bobine.fit";
 export const SITE_DOWNLOAD_BASE = `${PACKAGES_URL}/dl/site`;
 export const SECURITY_URL = "https://security.bobine.fit";

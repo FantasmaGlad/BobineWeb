@@ -4,7 +4,7 @@ import type { LegalCopy } from "./LegalDocument";
 export const PRIVACY_COPY: Record<Locale, LegalCopy> = {
   fr: {
     title: "Politique de confidentialité",
-    updated: "Dernière mise à jour : 29 novembre 2026",
+    updated: "Dernière mise à jour : 22 décembre 2026",
     sections: [
       {
         heading: "1. Responsable du traitement",
@@ -12,7 +12,7 @@ export const PRIVACY_COPY: Record<Locale, LegalCopy> = {
       },
       {
         heading: "2. Cookies, stockage local et mesure d'audience",
-        body: "bobine.fit ne dépose aucun cookie, n'utilise aucun stockage local (localStorage ou sessionStorage) et n'embarque aucun script de mesure d'audience, de publicité ou de suivi tiers. Le thème suit uniquement la préférence système du navigateur (prefers-color-scheme). Le compteur public de téléchargements repose uniquement sur des compteurs agrégés de GitHub et Cloudflare, sans télémétrie ni identifiant.",
+        body: "bobine.fit ne dépose aucun cookie, n'utilise aucun stockage local (localStorage ou sessionStorage) et n'embarque aucun script de mesure d'audience, de publicité ou de suivi tiers. Le thème suit uniquement la préférence système du navigateur (prefers-color-scheme). La page d'accueil lit le système et le processeur annoncés par le navigateur pour suggérer un téléchargement ; ce calcul reste dans le navigateur, sans envoi ni enregistrement. Le compteur public de téléchargements repose uniquement sur des compteurs agrégés de GitHub et Cloudflare, sans télémétrie ni identifiant.",
       },
       {
         heading: "3. Prestataires techniques et transferts hors UE",
@@ -26,7 +26,7 @@ export const PRIVACY_COPY: Record<Locale, LegalCopy> = {
   },
   en: {
     title: "Privacy policy",
-    updated: "Last updated: 29 November 2026",
+    updated: "Last updated: 22 December 2026",
     sections: [
       {
         heading: "1. Data controller",
@@ -34,7 +34,7 @@ export const PRIVACY_COPY: Record<Locale, LegalCopy> = {
       },
       {
         heading: "2. Cookies, local storage and analytics",
-        body: "bobine.fit sets no cookies, writes nothing to browser localStorage or sessionStorage, and loads no analytics, advertising or third-party tracking script. Color mode follows the browser system setting (prefers-color-scheme) only. The public download counter uses aggregated GitHub and Cloudflare request counts only, with no telemetry or identifiers.",
+        body: "bobine.fit sets no cookies, writes nothing to browser localStorage or sessionStorage, and loads no analytics, advertising or third-party tracking script. Color mode follows the browser system setting (prefers-color-scheme) only. The home page reads the system and processor announced by the browser to suggest a download; this stays in the browser, and nothing is sent or stored. The public download counter uses aggregated GitHub and Cloudflare request counts only, with no telemetry or identifiers.",
       },
       {
         heading: "3. Infrastructure providers and transfers",

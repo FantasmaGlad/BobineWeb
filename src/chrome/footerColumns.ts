@@ -36,6 +36,7 @@ export function legalItems(locale: Locale): readonly FooterItem[] {
   return [
     pageItem(locale, "legal", isEn ? "Legal notice" : "Mentions légales"),
     pageItem(locale, "privacy", isEn ? "Privacy" : "Confidentialité"),
+    { label: isEn ? "Site map" : "Plan du site", href: "#site-map" },
   ];
 }
 

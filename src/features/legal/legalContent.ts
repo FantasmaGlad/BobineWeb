@@ -4,7 +4,7 @@ import type { LegalCopy } from "./LegalDocument";
 export const LEGAL_COPY: Record<Locale, LegalCopy> = {
   fr: {
     title: "Mentions légales",
-    updated: "Dernière mise à jour : 19 décembre 2026",
+    updated: "Dernière mise à jour : 22 décembre 2026",
     sections: [
       {
         heading: "1. Éditeur et direction de publication",
@@ -16,7 +16,7 @@ export const LEGAL_COPY: Record<Locale, LegalCopy> = {
       },
       {
         heading: "3. Licence et propriété intellectuelle",
-        body: "Le logiciel Bobine est gratuit, sans vente ni abonnement ; sa licence figure dans son dépôt (github.com/FantasmaGlad/Bobine). Le code source de bobine.fit est publié en consultation seule (tous droits réservés). Les marques et logos tiers cités (Debian, Ubuntu, Fedora, Arch Linux, Linux, Windows, macOS, Android, Android TV, GitHub, GitLab) appartiennent à leurs titulaires respectifs.",
+        body: "Le logiciel Bobine est gratuit, sans vente ni abonnement ; sa licence figure dans son dépôt (github.com/FantasmaGlad/Bobine). Le code source de bobine.fit est publié en consultation seule (tous droits réservés). Les marques et logos tiers cités (Debian, Ubuntu, Fedora, Arch Linux, Linux, Windows, macOS, Android, Android TV, GitHub, Gitea) appartiennent à leurs titulaires respectifs.",
       },
       {
         heading: "4. Absence de garantie",
@@ -26,7 +26,7 @@ export const LEGAL_COPY: Record<Locale, LegalCopy> = {
   },
   en: {
     title: "Legal notice",
-    updated: "Last updated: 19 December 2026",
+    updated: "Last updated: 22 December 2026",
     sections: [
       {
         heading: "1. Publisher",
@@ -38,7 +38,7 @@ export const LEGAL_COPY: Record<Locale, LegalCopy> = {
       },
       {
         heading: "3. License and intellectual property",
-        body: "The Bobine software is free of charge, with no sales or subscriptions; its license is in its repository (github.com/FantasmaGlad/Bobine). The bobine.fit website source is published view-only (all rights reserved). Third-party names and marks (Debian, Ubuntu, Fedora, Arch Linux, Linux, Windows, macOS, Android, Android TV, GitHub, GitLab) belong to their respective owners.",
+        body: "The Bobine software is free of charge, with no sales or subscriptions; its license is in its repository (github.com/FantasmaGlad/Bobine). The bobine.fit website source is published view-only (all rights reserved). Third-party names and marks (Debian, Ubuntu, Fedora, Arch Linux, Linux, Windows, macOS, Android, Android TV, GitHub, Gitea) belong to their respective owners.",
       },
       {
         heading: "4. No warranty",

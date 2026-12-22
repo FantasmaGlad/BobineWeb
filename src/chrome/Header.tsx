@@ -1,6 +1,6 @@
 import { MIRROR_URL, REPOSITORY_URL } from "../features/home/release";
 import { NavLink } from "../routing/NavLink";
-import { type Locale, otherLocale, type PageId, routePath } from "../routing/routes";
+import { type Locale, type PageId, routePath } from "../routing/routes";
 import { GiteaMark } from "./GiteaMark";
 import { GitHubMark } from "./GitHubMark";
 import "./header.css";
@@ -11,10 +11,7 @@ interface HeaderProps {
   onNavigate: (href: string) => void;
 }
 
-const LANGUAGE_NAMES: Record<Locale, string> = { fr: "Français", en: "English" };
-
 export function Header({ locale, page, onNavigate }: HeaderProps) {
-  const next = otherLocale(locale);
   const isEn = locale === "en";
   return (
     <header className="site-header">
@@ -39,10 +36,7 @@ export function Header({ locale, page, onNavigate }: HeaderProps) {
             API
           </NavLink>
         </nav>
-        <nav
-          className="site-header__tools"
-          aria-label={isEn ? "Source code and language" : "Code source et langue"}
-        >
+        <nav className="site-header__tools" aria-label={isEn ? "Source code" : "Code source"}>
           <a href={REPOSITORY_URL}>
             <GitHubMark />
             <span className="site-header__forge">GitHub</span>
@@ -51,15 +45,6 @@ export function Header({ locale, page, onNavigate }: HeaderProps) {
             <GiteaMark />
             <span className="site-header__forge">Gitea</span>
           </a>
-          <NavLink
-            href={routePath(next, page)}
-            onNavigate={onNavigate}
-            className="site-header__language"
-            language={next}
-          >
-            {next.toUpperCase()}
-            <span className="visually-hidden">{LANGUAGE_NAMES[next]}</span>
-          </NavLink>
         </nav>
       </div>
     </header>

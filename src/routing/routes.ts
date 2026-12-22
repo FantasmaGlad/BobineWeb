@@ -20,13 +20,13 @@ export function routePath(locale: Locale, page: PageId): string {
   return PATHS[page][locale];
 }
 
-export function otherLocale(locale: Locale): Locale {
-  return locale === "fr" ? "en" : "fr";
+export function localeOf(pathname: string): Locale {
+  return /^\/fr(\/|$)/.test(pathname) ? "fr" : "en";
 }
 
 export function matchRoute(pathname: string): MatchedRoute | null {
   const clean = pathname.replace(/\/+$/, "") || "/";
-  if (clean === "/") return { locale: "fr", page: "home" };
+  if (clean === "/") return { locale: "en", page: "home" };
   for (const page of Object.keys(PATHS) as PageId[]) {
     if (PATHS[page].fr === clean) return { locale: "fr", page };
     if (PATHS[page].en === clean) return { locale: "en", page };

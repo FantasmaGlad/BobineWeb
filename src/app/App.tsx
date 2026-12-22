@@ -1,7 +1,6 @@
 import { useEffect } from "react";
 import { Footer } from "../chrome/Footer";
 import { Header } from "../chrome/Header";
-import { LegalStrip } from "../chrome/LegalStrip";
 import { HomePage } from "../features/home/HomePage";
 import { LegalDocument } from "../features/legal/LegalDocument";
 import { LEGAL_COPY } from "../features/legal/legalContent";
@@ -48,7 +47,6 @@ export function App({ initialPath }: { initialPath?: string }) {
       <div className="first-screen">
         <Header locale={locale} page={page} onNavigate={navigate} />
         <main>{renderPage(matched, locale, navigate)}</main>
-        <LegalStrip locale={locale} onNavigate={navigate} />
       </div>
       <Footer locale={locale} onNavigate={navigate} />
     </>

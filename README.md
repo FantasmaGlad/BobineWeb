@@ -23,6 +23,12 @@
   <a href="https://github.com/FantasmaGlad/BobineWeb/actions/workflows/ci.yml"><img src="https://github.com/FantasmaGlad/BobineWeb/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
 </p>
 
+## What it does
+
+This repository builds [bobine.fit](https://bobine.fit): the downloads of the latest Stable release of Bobine, the reference of its commands and of its HTTP API, the legal notice and the privacy page, in English and French.
+
+The pages are static files. The version, the download links and the reference are read from the Bobine repository at each build. The site sets no cookie and stores nothing on the device of the visitor.
+
 ## License
 
 [MIT](LICENSE). Third-party items and the Bobine name: [NOTICE.md](docs/NOTICE.md).

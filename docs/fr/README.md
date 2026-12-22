@@ -23,6 +23,12 @@
   <a href="https://github.com/FantasmaGlad/BobineWeb/actions/workflows/ci.yml"><img src="https://github.com/FantasmaGlad/BobineWeb/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
 </p>
 
+## Ce que fait ce dépôt
+
+Ce dépôt construit [bobine.fit](https://bobine.fit) : les téléchargements de la dernière version Stable de Bobine, la référence de ses commandes et de son API HTTP, les mentions légales et la page de confidentialité, en français et en anglais.
+
+Les pages sont des fichiers statiques. La version, les liens de téléchargement et la référence sont lus dans le dépôt de Bobine à chaque construction. Le site ne dépose aucun cookie et n'enregistre rien sur l'appareil du visiteur.
+
 ## Licence
 
 [MIT](../../LICENSE). Éléments tiers et nom Bobine : [NOTICE.md](../NOTICE.md).

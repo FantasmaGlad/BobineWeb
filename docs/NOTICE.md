@@ -1,6 +1,6 @@
 # Third-party notices
 
-Content in this repository is covered by [LICENSE](../LICENSE), except for the third-party items below.
+The code and texts of this repository are under the [MIT license](../LICENSE), except for the items below.
 
 ## Libraries
 
@@ -18,4 +18,4 @@ Official multicolor marks: Windows (Microsoft), Android TV (Google).
 
 ## Bobine identity
 
-The Bobine name and logos belong to Bobine ([LICENSE](../LICENSE)).
+The MIT license covers no trademark. The Bobine name, logos and mascots are not licensed: unmodified copies keep them, a modified version published by others carries another name and other images.

@@ -20,8 +20,8 @@ type Text = Record<Locale, string>;
 
 const TEXT = {
   about: {
-    en: "Bobine is free software under the GNU Affero General Public License v3.0. It runs on a machine of the local network and plays without an Internet connection: Internet access is needed only to download and update it. It is driven from a web browser on the local network (port 1903 by default), with the `bobine` command, or through its local HTTP API.",
-    fr: "Bobine est un logiciel libre sous licence GNU Affero General Public License v3.0. Il tourne sur une machine du réseau local et joue sans connexion à Internet : Internet ne sert qu'à le télécharger et à le mettre à jour. Il se pilote depuis un navigateur du réseau local (port 1903 par défaut), avec la commande `bobine` ou par son API HTTP locale.",
+    en: "Bobine is free software: its source is under the MIT license, and releases up to 7.1.0 are under the GNU Affero General Public License v3.0. It runs on a machine of the local network and plays without an Internet connection: Internet access is needed only to download and update it. It is driven from a web browser on the local network (port 1903 by default), with the `bobine` command, or through its local HTTP API.",
+    fr: "Bobine est un logiciel libre : son code source est sous licence MIT, et les versions jusqu'à 7.1.0 sont sous licence GNU Affero General Public License v3.0. Il tourne sur une machine du réseau local et joue sans connexion à Internet : Internet ne sert qu'à le télécharger et à le mettre à jour. Il se pilote depuis un navigateur du réseau local (port 1903 par défaut), avec la commande `bobine` ou par son API HTTP locale.",
   },
   components: {
     en: "Components: a Python backend (FastAPI, SQLite, FFmpeg), a Next.js web interface, native components in Rust and an Android application in Kotlin.",

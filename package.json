@@ -2,7 +2,7 @@
   "name": "bobineweb",
   "version": "1.0.0",
   "private": true,
-  "license": "SEE LICENSE IN LICENSE",
+  "license": "MIT",
   "description": "Static website of Bobine (bobine.fit).",
   "homepage": "https://bobine.fit",
   "repository": {

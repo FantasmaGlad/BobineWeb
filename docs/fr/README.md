@@ -25,7 +25,7 @@
 
 ## Licence
 
-Consultation seule, tous droits réservés : [LICENSE](../../LICENSE), [NOTICE.md](../NOTICE.md).
+[MIT](../../LICENSE). Éléments tiers et nom Bobine : [NOTICE.md](../NOTICE.md).
 
 Signaler une vulnérabilité : [SECURITY.md](../SECURITY.md). Contribuer : [CONTRIBUTING.md](../CONTRIBUTING.md).
 

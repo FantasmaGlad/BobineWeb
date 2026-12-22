@@ -25,7 +25,7 @@
 
 ## License
 
-View-only, all rights reserved: [LICENSE](LICENSE), [NOTICE.md](docs/NOTICE.md).
+[MIT](LICENSE). Third-party items and the Bobine name: [NOTICE.md](docs/NOTICE.md).
 
 Report a vulnerability as described in [SECURITY.md](docs/SECURITY.md). Contributions: [CONTRIBUTING.md](docs/CONTRIBUTING.md).
 

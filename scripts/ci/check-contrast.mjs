@@ -39,6 +39,7 @@ const pairs = [
   ["--accent", "--sunk", 7],
   ["--accent-hover", "--bg", 7],
   ["--on-accent", "--accent-bg", 7],
+  ["--on-accent", "--accent-hover", 7],
 ];
 
 const errors = [];

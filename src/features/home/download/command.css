@@ -1,0 +1,46 @@
+.command__intro {
+  color: var(--muted);
+}
+
+.command__line {
+  display: flex;
+  margin-top: 0.25rem;
+  background: var(--sunk);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.command__line code {
+  flex: 1;
+  align-self: center;
+  min-width: 0;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+}
+
+.command__line button {
+  flex: none;
+  min-width: 5.25rem;
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+  background: none;
+  border: 0;
+  border-inline-start: 1px solid var(--border);
+  border-radius: 0 7px 7px 0;
+  color: var(--accent);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.command__line button:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (scripting: none) {
+  .command__line button {
+    display: none;
+  }
+}
